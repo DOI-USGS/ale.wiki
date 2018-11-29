@@ -1,1 +1,1 @@
-Welcome to the eal wiki!
+Welcome to the Ephemeris Abstraction Layer (eal) wiki!
