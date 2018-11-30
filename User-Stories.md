@@ -1,7 +1,7 @@
 # User Stories
 This page is a collection of user stories for the design of EAL. This library is being developed to interoperate with the ASC ISIS3 library, but the design is intentionally being considered external to the existing ISIS3 code base.
 
-We solicit feedback and additional user stories as this library is designed and developed.
+Additional user stories can be submitted through issue #19
 
 
 - [ ] I want to get the position of an object relative to another object at a given time so that I can parameterize a sensor model.
