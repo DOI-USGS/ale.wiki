@@ -6,17 +6,20 @@ We solicit feedback and additional user stories as this library is designed and 
 
 - [ ] I want to get the position of an object relative to another object at a given time so that I can parametrize a sensor model.
 - [ ] I want to get the velocity of an object relative to another object at a given time so that I can parametrize a sensor model.
-  - [ ] If velocity is not available from the raw data should it be interpolated? Yes, but allow users to determine how or turn it off.
-  - [ ] What about acceleration?
+  - [ ] If velocity is not available from the raw data I want to be able to interpolate it?
 - [ ] I want to get the rotation from one reference frame to another reference frame at a given time so that I can parametrize a sensor model.
 - [ ] I want to get the angular velocity of one reference frame relative to another reference frame at a given time so that I can parametrize a sensor model.
 - [ ] I want to maintain consistency for velocity interpolation between position and rotation so that __________.
 - [ ] I want to be able to get my data from SPICE kernels.
 - [ ] I want to be able to input position and pointing data points to interpolate over so that non-Spice data can be used.
-- [ ] I want to be able to input position and pointing functions to evaluate so that I can perform exploratory analysis.
+- [ ] I want to be able to input position and pointing functions to evaluate so that I can perform exploratory analysis and perform a bundle adjustment.
 - [ ] I want to be able to interpolate over a set of data points using various methods so that I can understand the impact of interpolation on the resultant solution.
   - [ ] Linear
   - [ ] Quadratic
   - [ ] Spline
   - [ ] Lagrange of degree n
 - [ ] I want to be able to reduce a set of data points to a smaller set that interpolates the same within a given tolerance so that I can reduce total data volumes.
+- [ ] I want to be able to read position and rotation data from the following file types:
+  - [ ] SPICE kernels
+  - [ ] ISIS Cubes
+  - [ ] USGS CSM ISDs
