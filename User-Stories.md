@@ -4,11 +4,11 @@ This page is a collection of user stories for the design of EAL. This library is
 We solicit feedback and additional user stories as this library is designed and developed.
 
 
-- [ ] I want to get the position of an object relative to another object at a given time so that I can parametrize a sensor model.
-- [ ] I want to get the velocity of an object relative to another object at a given time so that I can parametrize a sensor model.
-  - [ ] If velocity is not available from the raw data I want to be able to interpolate it?
-- [ ] I want to get the rotation from one reference frame to another reference frame at a given time so that I can parametrize a sensor model.
-- [ ] I want to get the angular velocity of one reference frame relative to another reference frame at a given time so that I can parametrize a sensor model.
+- [ ] I want to get the position of an object relative to another object at a given time so that I can parameterize a sensor model.
+- [ ] I want to get the velocity of an object relative to another object at a given time so that I can parameterize a sensor model.
+  - [ ] If velocity is not available from the raw data I want to be able to interpolate it.
+- [ ] I want to get the rotation from one reference frame to another reference frame at a given time so that I can parameterize a sensor model.
+- [ ] I want to get the angular velocity of one reference frame relative to another reference frame at a given time so that I can parameterize a sensor model.
 - [ ] I want to maintain consistency for velocity interpolation between position and rotation so that __________.
 - [ ] I want to be able to get my data from SPICE kernels.
 - [ ] I want to be able to input position and pointing data points to interpolate over so that non-Spice data can be used.
