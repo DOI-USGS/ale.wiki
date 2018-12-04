@@ -20,6 +20,6 @@ Additional user stories can be submitted through [issue #19](https://github.com/
   - [ ] Lagrange of degree n
 - [ ] I want to be able to reduce a set of data points to a smaller set that interpolates the same within a given tolerance so that I can reduce total data volumes.
 - [ ] I want to be able to read position and rotation data from the following file types:
-  - [ ] SPICE kernels
+  - [ ] SPICE kernels and PDS Image file
   - [ ] ISIS Cubes
   - [ ] USGS CSM ISDs
