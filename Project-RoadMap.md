@@ -10,6 +10,7 @@ In designing EAL, we have identified three primary motivators.  (1) We seek to b
 ## Integration
 We see multiple potential integration points for a mid-level EAL style library into our software portfolio. First, EAL can provide the foundational exterior orientation data representation and manipulation interface for the [ASC Core (ISIS3)](https://github.com/USGS-Astrogeology/isis3) software package. We suggest that EAL will become a dependency of the ISIS3 library. Second, the data represented by EAL is required to support the generation of image support data (isd) files for the ASC Community Sensor Model ([CSM](https://github.com/USGS-Astrogeology/CSM-CameraModel/)). This capability is wrapped and exposed via the [pfeffernusse](https://github.com/USGS-Astrogeology/pfeffernusse) library as a micro-service. Third, we anticipate the ability to create exterior orientation analysis capabilities on top of EAL. For example, the [ASC sunkern](https://github.com/USGS-Astrogeology/sunkern) repository contains Jupyter notebooks with SPICE analysis and visualization capability. These notebooks are making low-level SPICE calls where an abstract interface library (EAL) would allow down stream developers to focus more on analysis and visualization and less on the mechanics of how to access SPICE data.
 
-
+## Interface
+Architectural and interface specification can be found in the [Design RFC](https://github.com/USGS-Astrogeology/eal/wiki/Design-RFC)
 
 
