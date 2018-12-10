@@ -25,3 +25,6 @@ For interpolating rotational data, the first targeted interpolation methods are:
 * Piecewise linear Euler angle interpolation
 * Natural cubic spline interpolation
 
+EAL will also support polynomial fitting and evaluation of positional data and Euler angles.
+
+As with data formats, we expect these lists to change as the community requests support for new interpolation methods and functions.
