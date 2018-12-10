@@ -10,7 +10,27 @@ In designing EAL, we have identified three primary motivators.  (1) We seek to b
 ## Integration
 We see multiple potential integration points for a mid-level EAL style library into our software portfolio. First, EAL can provide the foundational exterior orientation data representation and manipulation interface for the [ASC Core (ISIS3)](https://github.com/USGS-Astrogeology/isis3) software package. We suggest that EAL will become a dependency of the ISIS3 library. Second, the data represented by EAL is required to support the generation of image support data (isd) files for the ASC Community Sensor Model ([CSM](https://github.com/USGS-Astrogeology/CSM-CameraModel/)). This capability is wrapped and exposed via the [pfeffernusse](https://github.com/USGS-Astrogeology/pfeffernusse) library as a micro-service. Third, we anticipate the ability to create exterior orientation analysis capabilities on top of EAL. For example, the [ASC sunkern](https://github.com/USGS-Astrogeology/sunkern) repository contains Jupyter notebooks with SPICE analysis and visualization capability. These notebooks are making low-level SPICE calls where an abstract interface library (EAL) would allow down stream developers to focus more on analysis and visualization and less on the mechanics of how to access SPICE data.
 
+## Development Roadmap
+* Repo creation and tooling deployed: This includes setup for buildings, dependency management, testing (gtest), continuous integration (TravisCI), continuous deploy (Anaconda) and documentation.
+* Initial library stub: The initial development of an MVP that, using the EAL library is able to take in the SPICE data necessary to parametrize a Mercury MDIS NAC or WAC sensor and expose said data via the defined EAL interface.
+* RFC and Project Documentation:
+  - Demo: Documentation, RFC, basic implementation on the C++ side
+* Implement Python I/O: Create the I/O and file parsing module.
+ - Demo: Demo the I/O module reading and writing EAL compliant data.
+* SPICE Interface: Decide are we are making SPICE calls through this library, is the user making SPICE calls and passing results to this library? What happens when this library points at a JSON file? What about a PDS label? Where does the responsibility fall for dealing with kernels (or other challenging data sources)?
+  - Demo: Updated RFC and reading spice data from PDS images via the EAL interface or an env. that uses the EAL library.
+* ISIS Integration of the MDIS prototype: Determine how to interface the EAL library with ASC Core (ISIS3) replacing the SpicePosition and SpiceRotation classes or turning said classes into the necessary wrappers to make use of EAL. Create a lightweight functional test to do this.
+  - ISIS works. Working test suite. Working spiceinit. Working map projection. Working bundle adjustment.
+* CSM Integration of the MDIS prototype:
+ - Instantiate a CSM sensor, do some I2G and G2I in a Jupyter notebook.
+* Read the raw data from the SPICE kernels: On the Python interface side, be able to access the raw kernel data so that we can be sure that no interpolation is occurring.
+  - Demo: Have a jupyter notebook that plots some raw data
+* Write a spice kernel: Take bundle results from the functional test above and write the results to the correct kernels / types.
+  - Demo: Updated mosaic or something. Kernels on disk. Updated values visible in the reader.
+* Maybe a Python wrapper?
+
 ## Interface
-Architectural and interface specification can be found in the [Design RFC](https://github.com/USGS-Astrogeology/eal/wiki/Design-RFC)
+Architectural and interface specification can be found in the [Design RFC](https://github.com/USGS-Astrogeology/eal/wiki/Design-RFC).
 
-
+## User Stories
+User stories are one tool being used to capture the desired functionality of the library. User stories are available [as their own wiki page](https://github.com/USGS-Astrogeology/eal/wiki/User-Stories).
