@@ -59,7 +59,7 @@ First, Bundle Adjustment requires functions in order to compute derivatives and 
 Second, data reduction is often helpful when working with large pushbroom images. For this purpose, EAL will support spline fitting and data reduction within an input tolerance.
 
 ## User Interaction
-![](https://raw.githubusercontent.com/wiki/USGS-Astrogeology/eal/Design-Documents/EAL_Interactions.svg)
+![](https://raw.githubusercontent.com/wiki/USGS-Astrogeology/eal/Design-Documents/EAL_Interactions_2.svg)
 
 # Library Implementation
 ## External Dependencies
