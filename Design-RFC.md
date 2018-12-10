@@ -2,7 +2,7 @@
 The Ephemeris Abstraction Library (EAL) aims to solve two problems when dealing with ephemerides:
 
 ## Data Format Abstraction
-There are several different formats for storing ephemeris data. The most common is SPICE kernels, but this data is often accessed and then stored in a new format before calculations are done. These intermediate formats are opaque and confirming that everything is being properly converted between platforms can be laborious. Similar to how the GDAL project has solved this problem for image data formats, EAL hopes to solve this problem for ephemeris data formats.
+There are several different formats for storing ephemeris data. The most common is SPICE kernels, but this data is often accessed and then stored in a new format before calculations are done. These intermediate formats are opaque and confirming that everything is being properly converted between platforms can be laborious. Similar to how the [GDAL](https://www.gdal.org/) project has solved this problem for image data formats, EAL hopes to solve this problem for ephemeris data formats.
 
 The first targeted data formats are
 * SPICE kernels
@@ -28,3 +28,35 @@ For interpolating rotational data, the first targeted interpolation methods are:
 EAL will also support polynomial fitting and evaluation of positional data and Euler angles.
 
 As with data formats, we expect these lists to change as the community requests support for new interpolation methods and functions.
+
+# Library Interface Design
+EAL provides a C-Style C++ interface for users. The design goals for this interface are as follows:
+* Minimize the number of methods and classes users need to work with
+* Make it clear what calculations are being done with the data
+* Make it easy to change between calculation methods
+
+## Data Format
+Different ephemeris data formats store different types of ephemeris data. For example, a USGS CSM ISD meta-data file has discrete rotation quaternions at different times in the image. A Bundle Adjusted ISIS3 cube on the other hand has polynomial functions that define Euler angle rotations through-out the image. In order to surface all of this data through a clean API, EAL returns the data as a JSON object. This way, there is a single end-point that users can access ephemeris data through. Then, the user can interrogate the JSON object and see exactly what was in the file.
+
+In order to do this cleanly, EAL uses the [JSON for Modern C++](https://github.com/nlohmann/json) library. It is a header only library that will be included with the EAL headers. From the USGS ASC's experience using it in other projects, this is a powerful and easy to use library that makes working with JSON in C++ simple.
+
+## Interpolation
+EAL plans to interpolate four different values:
+* Position
+* Velocity
+* Rotation between two reference frames
+* Angular Velocity between two reference frames
+
+Each of these values is available via a different method that takes the following:
+* Input data and times
+* A time to interpolate at
+* An interpolation method
+
+For position and velocity, these return the (x, y, z) vector. For rotation and angular velocity, these return the quaternion (w, x, y, z) vector.
+
+## Function Fitting
+EAL will support two different uses for function fitting.
+
+First, Bundle Adjustment requires functions in order to compute derivatives and apply updates. For this, EAL will allow for polynomial function fitting over position and rotations (in Euler angles).
+
+Second, data reduction is often helpful when working with large pushbroom images. For this purpose, EAL will support spline fitting and data reduction within an input tolerance.
