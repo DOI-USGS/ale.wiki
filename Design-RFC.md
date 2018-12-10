@@ -73,13 +73,17 @@ As an abstraction library, EAL combines many different libraries that perform co
 EAL uses Anaconda to handle third party dependencies. At the USGS Astrogeology Science Center (ASC), we've found that Anaconda provides an easy way to create contained build environments for our software. It also provides for an easy release and distribution mechanism. Check out the [ASC Anaconda cloud page](https://anaconda.org/usgs-astrogeology) to see all of the packages we distribute over Anaconda.
 
 ### GNU Scientific Library
-Why? What Are the consequences of having this library? What are the consequences of not having this library?
+EAL uses the GNU Scientific Library (GSL) to evaluate polynomial functions, perform linear interpolation, and perform natural cubic spline interpolation. We chose GSL because it is a library that we are familiar with and it is a widely used C library for working with scientific data. As a C library it is very fast, which is important for the success of EAL.
 
 ### Eigen
-Why?
+EAL uses Eigen for quaternion interpolation and calculations.
 
 ### Python
-Why?
+As a C++ library, EAL is unusual in that it consumes a Python module. Normally, Python modules consume C/C++ libraries. We chose to take this unusual step for one main reason, handling file I/O and parsing in C++ is a serious pain. Python is an excellent alternative for EAL. There are a large number of python modules for working with different planetary data formats that are not available in C++. It also makes developing interfaces to new file formats easier and quicker.
+
+The biggest issue with using Python is its speed. For this reason, we isolated the interface with Python to file I/O which is a one time operation and not critical to the overall runtime of most use cases. The computational component of EAL is intentionally not written in Python for this exact reason.
+
+Another issue with calling Python from C++ is that there needs to be either an interface library or calls directly to Python's C API wherever it happens. In EAL, there is only place where the C++ and Python code interface. This is a C++ method that calls a python method to parse a file and return a JSON encoded data string. That is the only place where the Python and C++ code interface.
 
 ### JSON for Modern C++
-Why?
+We chose JSON as our data abstraction format for two reasons. First, it allows for a single interface between the Python and C++ code. By having a flexible, transparent data format, the Python parsing code only has to honor a limited number of requirements and the C++ code can easily check for them. Second, JSON's nested structure allows both complex and simple ephemeris data formats to return the same thing. For example, an ISIS3 cube with multiple positions and rotations can return a nested JSON object and a SPICE rotation CK can return a single rotation data object. In both cases, the user interface is the same.
