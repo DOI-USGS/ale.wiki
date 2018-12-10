@@ -1,3 +1,10 @@
+# Request For Comment
+This document outlines the design and implementation of the Ephmeris Abstraction Library. The USGS Astrogeology Science Center is looking for community comments and feedback on everything in this document. All of these can be made on [the RFC feedback issue](https://github.com/USGS-Astrogeology/eal/issues/50).
+
+Thank for taking the time to read this! We hope that through your cooperation and feedback, EAL can be beneficial to the broader planetary science community.
+
+- ASC Software Team
+
 # Project Goals
 The Ephemeris Abstraction Library (EAL) aims to solve two problems when dealing with ephemerides:
 
