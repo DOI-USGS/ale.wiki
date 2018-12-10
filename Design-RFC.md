@@ -35,6 +35,8 @@ EAL provides a C-Style C++ interface for users. The design goals for this interf
 * Make it clear what calculations are being done with the data
 * Make it easy to change between calculation methods
 
+The current EAL API can be found at [eal.h](https://github.com/USGS-Astrogeology/eal/blob/master/include/eal.h).
+
 ## Data Format
 Different ephemeris data formats store different types of ephemeris data. For example, a USGS CSM ISD meta-data file has discrete rotation quaternions at different times in the image. A Bundle Adjusted ISIS3 cube on the other hand has polynomial functions that define Euler angle rotations through-out the image. In order to surface all of this data through a clean API, EAL returns the data as a JSON object. This way, there is a single end-point that users can access ephemeris data through. Then, the user can interrogate the JSON object and see exactly what was in the file.
 
