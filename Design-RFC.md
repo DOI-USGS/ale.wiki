@@ -66,6 +66,9 @@ Second, data reduction is often helpful when working with large pushbroom images
 # Library Implementation
 EAL is currently under exploratory implementation, so this section is highly likely to change.
 
+## Split C++/Python design
+EAL consists of two components: a C++ library with a C-Style API to handle calculations and a Python module to handle file I/O and parsing. This design arose from concerns about performing complex file I/O and parsing in C++ and the issues with performing time sensitive calculations through a C++/Python interface. By splitting the two goals across two different languages, we can choose the languages that are best for meeting each goal. This adds some complexity at the interface between the two, but through some careful design choices, that can be kept to a minimum.
+
 ## External Dependencies
 As an abstraction library, EAL combines many different libraries that perform complimentary tasks together. This section describes what third party libraries EAL uses "under the hood" and why they were chosen.
 
