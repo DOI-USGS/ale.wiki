@@ -38,7 +38,7 @@ EAL provides a C-Style C++ interface for users. The design goals for this interf
 ## Data Format
 Different ephemeris data formats store different types of ephemeris data. For example, a USGS CSM ISD meta-data file has discrete rotation quaternions at different times in the image. A Bundle Adjusted ISIS3 cube on the other hand has polynomial functions that define Euler angle rotations through-out the image. In order to surface all of this data through a clean API, EAL returns the data as a JSON object. This way, there is a single end-point that users can access ephemeris data through. Then, the user can interrogate the JSON object and see exactly what was in the file.
 
-In order to do this cleanly, EAL uses the [JSON for Modern C++](https://github.com/nlohmann/json) library. It is a header only library that will be included with the EAL headers. From the USGS ASC's experience using it in other projects, this is a powerful and easy to use library that makes working with JSON in C++ simple.
+In order to do this cleanly, EAL uses the [JSON for Modern C++](https://github.com/nlohmann/json) library. It is a header only library that will be included with the EAL headers. From our experience using it in other projects, this is a powerful and easy to use library that makes working with JSON in C++ simple.
 
 ## Interpolation
 EAL plans to interpolate four different values:
@@ -62,8 +62,22 @@ Second, data reduction is often helpful when working with large pushbroom images
 ![](https://raw.githubusercontent.com/wiki/USGS-Astrogeology/eal/Design-Documents/EAL_Interactions_2.svg)
 
 # Library Implementation
-## External Dependencies
-- GNU Scientific Library - Why? What Are the consequences of having this library? What are the consequences of not having this library?
-- Eigen - Is this a dependendency?
-- Python - Why? As above.
+EAL is currently under exploratory implementation, so this section is highly likely to change.
 
+## External Dependencies
+As an abstraction library, EAL combines many different libraries that perform complimentary tasks together. This section describes what third party libraries EAL uses "under the hood" and why they were chosen.
+
+### Anaconda
+EAL uses Anaconda to handle third party dependencies. At the USGS Astrogeology Science Center (ASC), we've found that Anaconda provides an easy way to create contained build environments for our software. It also provides for an easy release and distribution mechanism. Check out the [ASC Anaconda cloud page](https://anaconda.org/usgs-astrogeology) to see all of the packages we distribute over Anaconda.
+
+### GNU Scientific Library
+Why? What Are the consequences of having this library? What are the consequences of not having this library?
+
+### Eigen
+Why?
+
+### Python
+Why?
+
+### JSON for Modern C++
+Why?
