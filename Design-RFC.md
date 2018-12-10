@@ -44,6 +44,15 @@ EAL provides a C-Style C++ interface for users. The design goals for this interf
 
 The current EAL API can be found at [eal.h](https://github.com/USGS-Astrogeology/eal/blob/master/include/eal.h).
 
+## Python module responsibilities
+* Determine which SPICE kernels to load
+* Query all of the required information from the SPICE kernels (make the spiceypy calls)
+**The above two things are scary for ISIS integration. Take 1 week to determine if they really are. This functionality exists in pfeffernusse to some extent.**
+* JSON file I/O
+* PDS3 I/O (maybe PDS4)
+* spiceinit'd Cube I/O (InstrumentPosition, InstrumentRotation, BodyRotation, SunPosition)
+* USGS CSM meta-data files
+
 ## Data Format
 Different ephemeris data formats store different types of ephemeris data. For example, a USGS CSM ISD meta-data file has discrete rotation quaternions at different times in the image. A Bundle Adjusted ISIS3 cube on the other hand has polynomial functions that define Euler angle rotations through-out the image. In order to surface all of this data through a clean API, EAL returns the data as a JSON object. This way, there is a single end-point that users can access ephemeris data through. Then, the user can interrogate the JSON object and see exactly what was in the file.
 
