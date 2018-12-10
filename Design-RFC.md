@@ -3,7 +3,7 @@ This document outlines the design and implementation of the Ephmeris Abstraction
 
 Thank for taking the time to read this! We hope that through your cooperation and feedback, EAL can be beneficial to the broader planetary science community.
 
-- ASC Software Team
+ -  ASC Software Team
 
 # Project Goals
 The Ephemeris Abstraction Library (EAL) aims to solve two problems when dealing with ephemerides:
