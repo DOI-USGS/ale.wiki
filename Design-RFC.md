@@ -58,6 +58,8 @@ EAL will support two different uses for function fitting.
 First, Bundle Adjustment requires functions in order to compute derivatives and apply updates. For this, EAL will allow for polynomial function fitting over position and rotations (in Euler angles).
 Second, data reduction is often helpful when working with large pushbroom images. For this purpose, EAL will support spline fitting and data reduction within an input tolerance.
 
+## User Interaction
+
 # Library Implementation
 ## External Dependencies
 - GNU Scientific Library - Why? What Are the consequences of having this library? What are the consequences of not having this library?
