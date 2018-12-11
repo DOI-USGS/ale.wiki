@@ -17,10 +17,11 @@ We see multiple potential integration points for a mid-level EAL style library i
   - Demo: Documentation, RFC, basic implementation on the C++ side
 * Implement Python I/O: Create the I/O and file parsing module for a non-spiceinit'd cube and a spiceinit'd cube.
   1. Read a non-spiceinit'd cube
-  1. Read a spiceinit'd old (tabular)
-  1. Read a spiceinit'd new (new JSON)
+  1. Read a spiceinit'd old cube
+  1. Read a spiceinit'd new cube (JSON)
   - Demo: Demo the I/O module reading and writing EAL compliant data.
-* C-API to the Python Side that EAL consumes
+* C-API to the Python Side that EAL consumes: This is the code that supports the interface between EAL and the Python side.
+  - Demo: EAL is able to return something
 * ISIS Integration of the CTX prototype: Determine how to interface the EAL library with ASC Core (ISIS3) replacing the SpicePosition and SpiceRotation classes or turning said classes into the necessary wrappers to make use of EAL. Create a lightweight functional test to do this.
   - ISIS works. Working test suite. Working spiceinit. Working map projection. Working bundle adjustment.
 * SPICE Interface: Decide are we are making SPICE calls through this library, is the user making SPICE calls and passing results to this library? What happens when this library points at a JSON file? What about a PDS label? Where does the responsibility fall for dealing with kernels (or other challenging data sources)?
