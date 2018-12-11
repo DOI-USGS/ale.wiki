@@ -15,11 +15,15 @@ We see multiple potential integration points for a mid-level EAL style library i
 * Initial library stub: The initial development of an MVP that, using the EAL library is able to take in the SPICE data necessary to parametrize a Mercury MDIS NAC or WAC sensor and expose said data via the defined EAL interface.
 * RFC and Project Documentation:
   - Demo: Documentation, RFC, basic implementation on the C++ side
-* Implement Python I/O: Create the I/O and file parsing module.
+* Implement Python I/O: Create the I/O and file parsing module for a non-spiceinit'd cube and a spiceinit'd cube.
+  1. Read a non-spiceinit'd cube
+  1. Read a spiceinit'd old (tabular)
+  1. Read a spiceinit'd new (new JSON)
  - Demo: Demo the I/O module reading and writing EAL compliant data.
+* C-API to the Python Side that EAL consumes
 * SPICE Interface: Decide are we are making SPICE calls through this library, is the user making SPICE calls and passing results to this library? What happens when this library points at a JSON file? What about a PDS label? Where does the responsibility fall for dealing with kernels (or other challenging data sources)?
   - Demo: Updated RFC and reading spice data from PDS images via the EAL interface or an env. that uses the EAL library.
-* ISIS Integration of the MDIS prototype: Determine how to interface the EAL library with ASC Core (ISIS3) replacing the SpicePosition and SpiceRotation classes or turning said classes into the necessary wrappers to make use of EAL. Create a lightweight functional test to do this.
+* ISIS Integration of the CTX prototype: Determine how to interface the EAL library with ASC Core (ISIS3) replacing the SpicePosition and SpiceRotation classes or turning said classes into the necessary wrappers to make use of EAL. Create a lightweight functional test to do this.
   - ISIS works. Working test suite. Working spiceinit. Working map projection. Working bundle adjustment.
 * CSM Integration of the MDIS prototype:
  - Instantiate a CSM sensor, do some I2G and G2I in a Jupyter notebook.
