@@ -1,6 +1,6 @@
 ISIS selects the SPICE kernels to be used with an ISIS cube as part of running the spiceinit application.
 
-The user can enter kernels they would like to load via spiceinit (either by hand, or with a parameter file) or use the spice server, but that is not covered by this write up. This write up covers what happens when spiceinit selects kernels from the default location ($ISIS3DATA/mission/kernels) using the ISIS3 kernel databases. 
+The user can enter kernels they would like to load via spiceinit (either by hand, or with a parameter file) or use the spice server, but that is not covered by this write up. This write up covers what happens when spiceinit selects kernels from the default location (`$ISIS3DATA/mission/kernels`) using the ISIS3 kernel databases. 
 
 In spiceinit, the KernelDb class is used to select which kernels to load. This class could be called directly to query the ISIS3 kernel databases, if this is something that we end up wanting to do. 
 
