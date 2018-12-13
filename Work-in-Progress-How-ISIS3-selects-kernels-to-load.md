@@ -13,7 +13,7 @@ First, the allowed kernel “types” are specified for both cks and spks:
 
 Here, these are in order of lowest to highest quality kernel category. For more information about these kernel quality categories, and the  please see: https://isis.astrogeology.usgs.gov/Application/presentation/Tabbed/spiceinit/spiceinit.html
 
-(1) The location of the correct kernel database file to load is determined using the mission name and the cube’s label (to get the `InstrumentID`.) 
+(1) The location of the correct kernel database file to load is determined using the mission name, the cube’s label (to get the `InstrumentID`,) and the user's `IsisPreferences` file.  
 
 (2) The most recent kernel database file in the appropriate directory is used (unless there is a kernel configuration file -- see below) 
 
