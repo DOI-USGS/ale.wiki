@@ -13,11 +13,13 @@ First, the allowed kernel “types” are specified for both cks and spks:
 
 Here, these are in order of lowest to highest quality kernel category. For more information about these kernel quality categories, and the  please see: https://isis.astrogeology.usgs.gov/Application/presentation/Tabbed/spiceinit/spiceinit.html
 
-The location of the correct kernel database file to load is determined using the mission name and the cube’s label (to get the `InstrumentID`.) 
+(1) The location of the correct kernel database file to load is determined using the mission name and the cube’s label (to get the `InstrumentID`.) 
 
-The most recent kernel database file in the appropriate directory is used (unless there is a kernel configuration file -- see below) 
+(2) The most recent kernel database file in the appropriate directory is used (unless there is a kernel configuration file -- see below) 
 
-A kernel configuration file is a file of the form `kernels.????.conf` that contains information about which kernel database files to load in which cases.
+(3) The `StartTime` and `StopTime` keywords from the `Instrument` group in input cube label are used to search through the available kernels as specified by PVL groups in the kernel database file and determine the best match. `StopTime` is an optional keyword in ISIS3 cubes, so if it is not available, it is set equal to the `StartTime`
+
+OR A kernel configuration file is a file of the form `kernels.????.conf` that contains information about which kernel database files to load in which cases.
 
 From an infrastructure perspective (probably not relevant here, but there are some obvious questions that the above brings up and these may help to answer some of them): 
 
