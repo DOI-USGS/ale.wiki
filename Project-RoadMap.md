@@ -33,6 +33,13 @@ We see multiple potential integration points for a mid-level EAL style library i
 * Write a spice kernel: Take bundle results from the functional test above and write the results to the correct kernels / types.
   - Demo: Updated mosaic or something. Kernels on disk. Updated values visible in the reader.
 
+## Development Timeline
+| Start Date | Stop Date | Target Deliverable |
+| ---------- | --------- | ------------------ |
+| Oct. 1 2018  | Jan. 30 2019 | RFC issue; ALE 0.1 release with Python I/O, C++ computation library, and ISIS3 integration |
+| Spring 2019 | Late Spring 2019 | Integration of RFC comments, raw kernel reads, kernel writing, TDB | 
+
+
 ## Interface
 Architectural and interface specification can be found in the [Design RFC](https://github.com/USGS-Astrogeology/eal/wiki/Design-RFC).
 
