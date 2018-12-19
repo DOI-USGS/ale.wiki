@@ -32,7 +32,6 @@ We see multiple potential integration points for a mid-level EAL style library i
   - Demo: Have a jupyter notebook that plots some raw data
 * Write a spice kernel: Take bundle results from the functional test above and write the results to the correct kernels / types.
   - Demo: Updated mosaic or something. Kernels on disk. Updated values visible in the reader.
-* Maybe a Python wrapper?
 
 ## Interface
 Architectural and interface specification can be found in the [Design RFC](https://github.com/USGS-Astrogeology/eal/wiki/Design-RFC).
