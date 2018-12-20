@@ -15,7 +15,7 @@ Typically, any particular driver for any particular instrument only needs to def
  
 > **REMEMBER** In exceptional cases, you will need to override properties from the base classes in cases where a particular instrument has unique ways to acquire otherwise common keys.
 
-> **WARNING Remember Your Method Resolution Order** When inheriting from a combination of classes, be aware of what methods you are inheriting. [Method resolution order](https://www.python.org/download/releases/2.3/mro/) (MRO) is important when inheriting from classes in cases where two or more of the parent classes define the same method. Otherwise you might end up with strange errors. The TLDR on Python MRO: Methods are prioritized right to left. So `class MdisPds3Driver(PDS3, Spice)` would override methods in the `Spice` class in favor of methods in `PDS3` in a case where the two have the same method defined.  
+> **WARNING: Remember Your Method Resolution Order** When inheriting from a combination of classes, be aware of what methods you are inheriting. [Method resolution order](https://www.python.org/download/releases/2.3/mro/) (MRO) is important when inheriting from classes in cases where two or more of the parent classes define the same method. Otherwise you might end up with strange errors. The TLDR on Python MRO: Methods are prioritized right to left. So `class MdisPds3Driver(PDS3, Spice)` would override methods in the `Spice` class in favor of methods in `PDS3` in a case where the two have the same method defined.  
 
 # Files and Spice Kernels 
 
