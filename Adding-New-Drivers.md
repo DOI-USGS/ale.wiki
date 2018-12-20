@@ -21,6 +21,13 @@ Typically, any particular driver for any particular instrument only needs to def
 
 Files are member variables which are loaded on `__init__`. The metakernal path is returned by the `metakernel` property which should be defined by all drivers using Spice kernels for data retrieval (i.e. if you subclass the `Spice` mixin). 
 
+# Defining Required Keys
+
+Every driver needs a set of required keys as defined by the static member variable `required_keys`. These can vary drastically from driver to driver. For convenience, keys needed by the Ale JSON format are grouped by categories here: https://github.com/USGS-Astrogeology/ale/blob/master/ale/drivers/keys.py. Most only need to combine these through a union (e.g. `required_keys = keys.base | keys.framer | keys.filter | keys.transverse_distortion` in the case of an framer that utilizes different filters and uses a transverse distortion model). Custom keys can be added or removed at will if necessary. 
+
+> **WARNING** Make sure that for every key you are requiring, you are inheriting an implementation for that key. 
+
+
 # Conventions
 
 All driver classes are put into `pfeffernusse/<name>_driver.py` where `<name>` is the desired name for the driver. **It's important the driver is defined in a module with a name suffixed with _driver, this is how we programmatically distinguish which drivers to use in instantiating a new ISD.** 
