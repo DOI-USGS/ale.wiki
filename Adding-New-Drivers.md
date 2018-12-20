@@ -25,7 +25,7 @@ Files are member variables which are loaded on `__init__`. The metakernal path i
 
 Every driver needs a set of required keys as defined by the static member variable `required_keys`. These can vary drastically from driver to driver. For convenience, keys needed by the Ale JSON format are grouped by categories here: https://github.com/USGS-Astrogeology/ale/blob/master/ale/drivers/keys.py. Most only need to combine these through a union (e.g. `required_keys = keys.base | keys.framer | keys.filter | keys.transverse_distortion` in the case of an framer that utilizes different filters and uses a transverse distortion model). Custom keys can be added or removed at will if necessary. 
 
-> **WARNING** Make sure that for every key you are requiring, you are inheriting an implementation for that key. 
+> **WARNING** Make sure that for every key you are requiring, you have a matching property either inherited or manually defined in the driver. Otherwise you will get an error when generating a JSON string from the driver.  
 
 
 # Conventions
