@@ -57,4 +57,44 @@ The abstract base class for all of the drivers is fittingly called Driver. It re
 - Get the detector center
 - Get the USGSCSM distortion model
 
-Some of the mix-in classes require attributes, such as a label. To avoid concerns with which constructor gets called, the Driver class constructor will take a `props` argument that is a dictionary of attributes the mix-ins will require.
+Some of the mix-in classes require attributes, such as a label. To avoid concerns with which constructor gets called, the Driver class constructor will take a `props` argument that is a dictionary of attributes the mix-ins will require. The attributes can then be accessed by `self.props['attribute name']`.
+
+## Mix-Ins
+
+With the 1.0 architecture, the existing mix-ins are being more clearly delineated. The mix-in classes are being changed so that they do not inherit from anything. This ensures we do not have issues with diamond inheritance in the final driver classes. We are also defining loose categories for the mix-ins, so that it is clearer which mix-ins should be combined together and which should not.
+
+### Label mix-ins
+
+The following are mix-ins that handle label data:
+
+* PDS3Label
+* PDS4Label
+* ISISLabel
+
+They are responsible for providing the following information:
+
+* Target body name
+* Line and sample counts
+* Sample & line summing
+* Spacecraft clock count
+* Exposure Duration
+
+### Auxiliary data mix-ins
+
+The following are mix-ins that handle auxiliary data:
+
+* SPICE
+* ISIS3AttachedSpice
+
+They are responsible for providing the following information:
+
+1. Positions and velocities
+1. Position and velocity times
+1. ISIS NAIF Keywords
+1. Detector center
+1. Focal length
+1. Detector to focal plane transformations
+1. Target body radii
+1. Start time
+1. Transformation chain from the target body reference frame, through J2000, to the sensor reference frame
+
