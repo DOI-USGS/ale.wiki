@@ -98,3 +98,31 @@ They are responsible for providing the following information:
 1. Start time
 1. Transformation chain from the target body reference frame, through J2000, to the sensor reference frame
 
+### Distortion mix-ins
+
+The following are mix-ins that handle distortion models
+
+* TransverseDistortion
+* RadialDistortion
+
+Any instrument specific distortion model should be implemented by that instrument's driver.
+
+They are responsible for providing the following information:
+
+* USGSCSM distortion model
+
+### Sensor type mix-ins
+
+The following are mix-ins that handle what type of sensor a driver is for
+
+* LineScan
+* Framing
+
+The LineScan mix-in provides the following:
+
+* Stop time
+* Line scan rate
+
+The Framer mix-in provides the following:
+
+* Center time
