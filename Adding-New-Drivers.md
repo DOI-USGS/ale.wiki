@@ -19,14 +19,7 @@ Typically, any particular driver for any particular instrument only needs to def
 
 # Attributes and `__init__`
 
-The multiple inheritance structure of drivers makes setting attributes in `__init__` methods problematic. There is no guarantee that a particular mixin's `__init__` method will get called when a concrete driver is instantiated. For this reason, the base Driver class accepts a `props` argument that is a dictionary of attributes. Thus any attributes that would normally be set during `__init__` and accessed via `self.attribute` should instead be passed as an item in the `props` dictionary and accessed via `self.props['attribute']`.
-
-# Defining Required Keys
-
-Every driver needs a set of required keys as defined by the static member variable `required_keys`. These can vary drastically from driver to driver. For convenience, keys needed by the Ale JSON format are grouped by categories here: https://github.com/USGS-Astrogeology/ale/blob/master/ale/drivers/keys.py. Most only need to combine these through a union (e.g. `required_keys = keys.base | keys.framer | keys.filter | keys.transverse_distortion` in the case of an framer that utilizes different filters and uses a transverse distortion model). Custom keys can be added or removed at will if necessary. 
-
-> **WARNING** Make sure that for every key you are requiring, you have a matching property either inherited or manually defined in the driver. Otherwise you will get an error when generating a JSON string from the driver.  
-
+The multiple inheritance structure of drivers makes setting attributes in `__init__` methods problematic. There is no guarantee that a particular mixin's `__init__` method will get called when a concrete driver is instantiated. For this reason, the base Driver class accepts a `props` argument that is a dictionary of attributes. Thus any attributes that would normally be set during `__init__` and accessed via `self.attribute` should instead be passed as an item in the `props` dictionary and accessed via `self.props['attribute']`. 
 
 # Conventions
 
