@@ -5,19 +5,21 @@ The challenge inherent in working with so many different serialization formats c
 
 To address this problem, multiple classes are written to match each serialization standard with methods implementing the typical approach for accessing a particular key from a format (e.g. a class that reads keys from PDS3 labels, a class that reads from ISIS3 PVL labels etc.). These classes are predominately a collection of [Python properties](https://docs.python.org/3/library/functions.html#property) where each property implements how to access one key required by the base `Driver` class.
 
-A particular instrument driver simply a class which combines these generic classes through subclassing. This is normally referred to as [mixins](https://stackoverflow.com/questions/533631/what-is-a-mixin-and-why-are-they-useful). The base classes described in the previous paragraph stand by themselves and are combined to create a concrete driver. If you write a driver for MDIS PDS3 labels, you would subclass `PDS3` and `Spice` since the required MDIS data is spread across a PDS3 label and Spice kernels. If the instrument requires a unique implementation for any particular property (like our MDIS focal length example in the first paragraph), you simply overwrite that property in your new class.
+A particular instrument driver is simply a class which combines these generic classes through subclassing. This is normally referred to as [mixins](https://stackoverflow.com/questions/533631/what-is-a-mixin-and-why-are-they-useful). The base classes described in the previous paragraph stand by themselves and are combined to create a concrete driver. If you write a driver for MDIS PDS3 labels, you would subclass `Driver`, `PDS3`, and `Spice` since the required MDIS data is spread across a PDS3 label and Spice kernels. If the instrument requires a unique implementation for any particular property (like our MDIS focal length example in the first paragraph), you simply overwrite that property in your new class.
 
 Typically, any particular driver for any particular instrument only needs to define:
- * `instrument_id`:  returns an instrument ID understood by the SPICE kernels, should also verify label belongs to the expected instrument, usually be checking `INSTRUMENT_ID` or some equivalent key in the label. 
- * `spacecraft_name`: Returns the spacecraft name understood by the SPICE kernels, for example `CASSINI`
+ * `sensor_name` : The name of the instrument, I.E. MDIS
+ * `sensor_platform` : The name of the platform the instrument is on, I.E. MESSENGER
+ * `sensor_model_version` : The version number for the sensor model the driver supports
+
  
 > **REMEMBER** In exceptional cases, you will need to override properties from the base classes in cases where a particular instrument has unique ways to acquire otherwise common keys.
 
 > **WARNING: Remember Your Method Resolution Order** When inheriting from a combination of classes, be aware of what methods you are inheriting. [Method resolution order](https://www.python.org/download/releases/2.3/mro/) (MRO) is important when inheriting from classes in cases where two or more of the parent classes define the same method. Otherwise you might end up with strange errors. The TLDR on Python MRO: Methods are prioritized right to left. So `class MdisPds3Driver(PDS3, Spice)` would override methods in the `Spice` class in favor of methods in `PDS3` in a case where the two have the same method defined.  
 
-# Files and Spice Kernels 
+# Attributes and `__init__`
 
-Files are member variables which are loaded on `__init__`. The metakernal path is returned by the `metakernel` property which should be defined by all drivers using Spice kernels for data retrieval (i.e. if you subclass the `Spice` mixin). 
+The multiple inheritance structure of drivers makes setting attributes in `__init__` methods problematic. There is no guarantee that a particular mixin's `__init__` method will get called when a concrete driver is instantiated. For this reason, the base Driver class accepts a `props` argument that is a dictionary of attributes. Thus any attributes that would normally be set during `__init__` and accessed via `self.attribute` should instead be passed as an item in the `props` dictionary and accessed via `self.props['attribute']`.
 
 # Defining Required Keys
 
