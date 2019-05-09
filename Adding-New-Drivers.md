@@ -23,59 +23,10 @@ The multiple inheritance structure of drivers makes setting attributes in `__ini
 
 # Conventions
 
-All driver classes are put into `pfeffernusse/<name>_driver.py` where `<name>` is the desired name for the driver. **It's important the driver is defined in a module with a name suffixed with _driver, this is how we programmatically distinguish which drivers to use in instantiating a new ISD.** 
+All driver classes are put into `ale/drivers/<mission name>_driver.py` where `<mission name>` is the name of the mission that the sensor was a part of.
 
 Other things to keep in mind: 
 * When writing a new method in your driver to get label or spice metadata, make sure it isn't already defined in a base class. 
 * Only overwrite mixin class method definitions if the instrument driver differs from the generic implementation. 
 * If you need to access metadata from the files, try doing it through a method rather than getting directly from the label member variable or spice calls (especially if already defined in a base), this prevents redefinitions and inconsistent values in case of programmer error. 
-* If there exists many unique parameters for your instrument driver, think about whether those methods should be factored out into it's own new base class. (e.g. if you're working with a new distortion model or sensor model that doesn't yet exist as a base class). 
-
-Example LRO_LROC driver similar to one defined in `pfeffernusse/drivers/lro_driver.py`: 
-
-```Python
-from glob import glob
-import os
-
-import numpy as np
-import pvl
-import spiceypy as spice
-
-from ale.util import get_metakernels
-from ale.drivers.base import LineScanner, Spice, PDS3, Isis3
-from ale.drivers import keys
-
-
-class LrocSpice(Spice, LineScanner):
-    required_keys = keys.base | keys.linescanner
-
-    @property
-    def metakernel(self):
-        metakernels = get_metakernels(years=self.start_time.year, missions='lro', versions='latest')
-        self._metakernel = metakernels['data'][0]['path']
-        return self._metakernel
-
-    @property
-    def spacecraft_name(self):
-        return "LRO"
-
-
-class LroPds3Driver(PDS3, LrocSpice):
-    @property
-    def instrument_id(self):
-        """
-        Ignores Wide Angle for now
-        """
-
-        instrument = self.label.get("INSTRUMENT_ID")
-
-        # should be left or right
-        frame_id = self.label.get("FRAME_ID")
-
-        if instrument == "LROC" and frame_id == "LEFT":
-            return "LRO_LROCNACL"
-        elif instrument == "LROC" and frame_id == "RIGHT":
-            return "LRO_LROCNACR"
-
-```
-
+* If there exists many unique parameters for your instrument driver, think about whether those methods should be factored out into it's own new base class. (e.g. if you're working with a new distortion model or sensor model type that doesn't yet exist as a base class). 
