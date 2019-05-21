@@ -1,6 +1,6 @@
 ### For the 1.0 release of ALE, we are moving to a slightly different architecture for the Python module.
 
-## Overall Structure
+# Overall Structure
 
 Drivers will be responsible for homogenizing the data and new formatting functions will format the data in a driver for a specific type of sensor model. In addition, the load and loads methods will intelligently select the driver to use instead of the current brute force approach.
 
@@ -25,11 +25,11 @@ with open('EW0031509051D.json', 'w') as fh:
     json.dump(usgscsm_isd, fh)
 ```
 
-## Drivers
+# Drivers
 
 The driver structure is remaining largely the same as before. There will be a single base Driver class that all of the drivers inherit from. There will also be various mix-ins for different data sources such as PDS3 labels, PDS4 labels, and SPICE kernels. Unlike before 1.0, the mix-in class hierarchy will be completely flat and the base Driver class will be an abstract base class. This way, the formatting functions can use the interface of the abstract base class regardless of the driver and we avoid multiple inheritance issues.
 
-### The base Driver class
+## The base Driver class
 
 The abstract base class for all of the drivers is fittingly called Driver. It requires the following interface:
 
@@ -88,15 +88,14 @@ The following are mix-ins that handle auxiliary data:
 
 They are responsible for providing the following information:
 
-1. Positions and velocities
-1. Position and velocity times
-1. ISIS NAIF Keywords
-1. Detector center
-1. Focal length
-1. Detector to focal plane transformations
-1. Target body radii
-1. Start time
-1. Transformation chain from the target body reference frame, through J2000, to the sensor reference frame
+* Positions and velocities
+* Position and velocity times
+* Detector center
+* Focal length
+* Detector to focal plane transformations
+* Target body radii
+* Start time
+* Transformation chain from the target body reference frame, through J2000, to the sensor reference frame
 
 ### Distortion mix-ins
 
@@ -126,3 +125,14 @@ The LineScan mix-in provides the following:
 The Framer mix-in provides the following:
 
 * Center time
+
+## Concrete Drivers
+
+The final class that combines the base driver class and the mix-ins is called the concrete driver. These are the classes that are actually used during the `load` function to generate meta-data. Generally, each concrete driver class will mix together a label, an auxiliary data source, a sensor type, and a distortion model. This is not strictly required though. In addition, the concrete driver is responsible for implementing anything particular to a specific instrument or data set. For example, the MESSENGER MDIS concrete drivers compute the focal length using the temperature dependent focal length equations and the focal plane temperature.
+
+The concrete drivers are responsible for providing the following:
+
+* Sensor name
+* Sensor platform
+* Sensor model version
+* ISIS NAIF Keywords
