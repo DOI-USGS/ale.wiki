@@ -130,6 +130,12 @@ The Framer mix-in provides the following:
 
 The final class that combines the base driver class and the mix-ins is called the concrete driver. These are the classes that are actually used during the `load` function to generate meta-data. Generally, each concrete driver class will mix together a label, an auxiliary data source, a sensor type, and a distortion model. This is not strictly required though. In addition, the concrete driver is responsible for implementing anything particular to a specific instrument or data set. For example, the MESSENGER MDIS concrete drivers compute the focal length using the temperature dependent focal length equations and the focal plane temperature.
 
+There are often multiple concrete drivers for each sensor. For example, there are currently 2 concrete drivers for the MESSENGER MDIS sensor. Each different concrete driver works with different data by mixing different mix-ins together. For this reason, we use the following naming convention for concrete drivers:
+
+<Mission Name><Sensor Name><Label><Auxiliary Data>Driver
+
+Accordingly, the two MESSENGER MDIS drivers are called `MessengerMdisPds3NaifSpiceDriver` and `MessengerMdisIsisLabelNaifSpiceDriver`.
+
 The concrete drivers are responsible for providing the following:
 
 * Sensor name
