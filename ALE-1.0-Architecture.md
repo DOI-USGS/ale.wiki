@@ -96,6 +96,7 @@ They are responsible for providing the following information:
 * Target body radii
 * Start time
 * Transformation chain from the target body reference frame, through J2000, to the sensor reference frame
+* Common NAIF Keywords (all of the NaifKeyword values used by every ISIS sensor model)
 
 ### Distortion mix-ins
 
@@ -141,4 +142,4 @@ The concrete drivers are responsible for providing the following:
 * Sensor name
 * Sensor platform
 * Sensor model version
-* ISIS NAIF Keywords
+* ISIS NAIF Keywords (calls Common NAIF Keywords and then appends sensor specific).
