@@ -50,9 +50,10 @@ The abstract base class for all of the drivers is fittingly called Driver. It re
 - **sensor_model_version** - Get version number of the sensor model the driver works with
 - **focal_length** - Get the focal length of the sensor
 - **focal2pixel_lines**, **focal2pixel_samples**, **pixel2focal_x**, and **pixel2focal_y** - Get the detector to focal plane transformations
-- Get the target body radii
-- Get the detector center
-- Get the USGSCSM distortion model
+- **target_body_radii** - Get the target body triaxial radii
+- **detector_center_line** - Get the detector sample of the principal point
+- **detector_center_sample** - Get the detector line of the principal point
+- **usgscsm_distortion_model** - Get the USGSCSM distortion model
 
 Some of the mix-in classes require attributes, such as a label. To avoid concerns with which constructor gets called, the Driver class constructor will take a `props` argument that is a dictionary of attributes the mix-ins will require. The attributes can then be accessed by `self.props['attribute name']`.
 
