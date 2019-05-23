@@ -41,11 +41,11 @@ The abstract base class for all of the drivers is fittingly called Driver. It re
 - **sensor_frame_id** - Get the NAIF ID of the sensor reference frame
 - **target_frame_id** - Get the NAIF ID of the target body
 - **sensor_name** - Get the name of the sensor
-- **platform_name** - Get the name of the platform that the sensor is on. Usually this will be a spacecraft.
-- Get sample summing
-- Get line summing
-- Get starting detector sample
-- Get starting detector line
+- **platform_name** - Get the name of the platform that the sensor is on. Usually this will be a spacecraft
+- **sample_summing** - Get the number of detector samples summed to produce each image sample
+- **line_summing** - Get the number of detector lines summed to produce each image line
+- **detector_start_sample** - Get the detector sample corresponding to the first image sample
+- **detector_start_line** - Get the detector line corresponding to the first image line
 - Get ISIS NAIFKeywords
     - Return dictionary of keywords and values/lists of values
 - Get sensor model version
