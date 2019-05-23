@@ -39,9 +39,7 @@ The abstract base class for all of the drivers is fittingly called Driver. It re
 - **image_lines** - Get the number of lines in the image
 - **image_samples** - Get the number of samples in the image
 - **sensor_frame_id** - Get the NAIF ID of the sensor reference frame
-- Get the target body frame ID
-- Get the frame chain between two frames and the frame types for all returned frames
-- Get sensor type
+- **target_frame_id** - Get the NAIF ID of the target body
 - Get sensor name
 - Get sensor platform
 - Get line scan rates
