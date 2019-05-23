@@ -33,10 +33,12 @@ The driver structure is remaining largely the same as before. There will be a si
 
 The abstract base class for all of the drivers is fittingly called Driver. It requires the following interface:
 
-- Get the rotation between two frames for the time range of the image
-- Get start and stop time for an image
-- Get line and sample counts
-- Get the sensor frame ID
+- **frame_chain** - Get the frame rotation chain from the target body reference frame to the sensor reference frame
+- **ephemeris_start_time** - Get start ephemeris time for an image
+- **ephemeris_stop_time** - Get stop ephemeris time for an image
+- **image_lines** - Get the number of lines in the image
+- **image_samples** - Get the number of samples in the image
+- **sensor_frame_id** - Get the NAIF ID of the sensor reference frame
 - Get the target body frame ID
 - Get the frame chain between two frames and the frame types for all returned frames
 - Get sensor type
