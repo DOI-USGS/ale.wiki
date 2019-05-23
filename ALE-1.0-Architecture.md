@@ -94,15 +94,20 @@ The following are mix-ins that handle auxiliary data:
 
 They are responsible for providing the following information:
 
-* Positions and velocities
-* Position and velocity times
-* Detector center
-* Focal length
-* Detector to focal plane transformations
-* Target body radii
-* Start time
-* Transformation chain from the target body reference frame, through J2000, to the sensor reference frame
-* Common NAIF Keywords (all of the NaifKeyword values used by every ISIS sensor model)
+* **sensor_position**
+* **sun_position**
+* **detector_center_sample**
+* **detector_center_line**
+* **focal_length**
+* **focal2pixel_lines**
+* **focal2pixel_samples**
+* **pixel2focal_x**
+* **pixel2focal_y**
+* **target_body_radii**
+* **ephemeris_start_time**
+* **ephemeris_stop_time**
+* **frame_chain**
+* **isis_naif_keywords** - This includes only the keywords common to all ISIS3 sensor models. All concrete drivers will need to override this.
 
 ### Distortion mix-ins
 
