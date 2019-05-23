@@ -34,6 +34,8 @@ The driver structure is remaining largely the same as before. There will be a si
 The abstract base class for all of the drivers is fittingly called Driver. It requires the following interface:
 
 - **frame_chain** - Get the frame rotation chain from the target body reference frame to the sensor reference frame
+- **sensor_position** - Get the position of the sensor relative to the target
+- **sun_position** - Get the position of the sun relative to the target
 - **ephemeris_start_time** - Get start ephemeris time for an image
 - **ephemeris_stop_time** - Get stop ephemeris time for an image
 - **image_lines** - Get the number of lines in the image
