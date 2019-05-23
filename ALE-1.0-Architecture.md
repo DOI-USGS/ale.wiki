@@ -120,7 +120,7 @@ Any instrument specific distortion model should be implemented by that instrumen
 
 They are responsible for providing the following information:
 
-* USGSCSM distortion model
+* **usgscsm_distortion_model**
 
 ### Sensor type mix-ins
 
@@ -131,7 +131,7 @@ The following are mix-ins that handle what type of sensor a driver is for
 
 The LineScan mix-in provides the following:
 
-* Stop time
+* **ephemeris_stop_time**
 * Line scan rate
 
 The Framer mix-in provides the following:
