@@ -132,11 +132,11 @@ The following are mix-ins that handle what type of sensor a driver is for
 The LineScan mix-in provides the following:
 
 * **ephemeris_stop_time**
-* Line scan rate
+* **line_scan_rate**
 
 The Framer mix-in provides the following:
 
-* Center time
+* **ephemeris_center_time**
 
 ## Concrete Drivers
 
@@ -150,7 +150,7 @@ Accordingly, the two MESSENGER MDIS drivers are called `MessengerMdisPds3NaifSpi
 
 The concrete drivers are responsible for providing the following:
 
-* Sensor name
-* Sensor platform
-* Sensor model version
-* ISIS NAIF Keywords (calls Common NAIF Keywords and then appends sensor specific).
+* **sensor_name**
+* **platform_name**
+* **sensor_model_version**
+* **isis_naif_keywords**
