@@ -72,11 +72,16 @@ The following are mix-ins that handle label data:
 
 They are responsible for providing the following information:
 
-* Target body name
-* Line and sample counts
-* Sample & line summing
-* Spacecraft clock count
-* Exposure Duration
+* **target_name**
+* **image_lines**
+* **image_samples**
+* **line_summing**
+* **sample_summing**
+* **spacecraft_clock_start_count**
+* **spacecraft_clock_stop_count**
+* **utc_start_time**
+* **utc_stop_time**
+* **exposure_duration**
 
 ### Auxiliary data mix-ins
 
