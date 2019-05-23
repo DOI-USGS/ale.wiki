@@ -40,10 +40,8 @@ The abstract base class for all of the drivers is fittingly called Driver. It re
 - **image_samples** - Get the number of samples in the image
 - **sensor_frame_id** - Get the NAIF ID of the sensor reference frame
 - **target_frame_id** - Get the NAIF ID of the target body
-- Get sensor name
-- Get sensor platform
-- Get line scan rates
-    - Three lists: Line starts, start time, scan rate
+- **sensor_name** - Get the name of the sensor
+- **platform_name** - Get the name of the platform that the sensor is on. Usually this will be a spacecraft.
 - Get sample summing
 - Get line summing
 - Get starting detector sample
