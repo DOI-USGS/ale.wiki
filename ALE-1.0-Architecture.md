@@ -46,11 +46,10 @@ The abstract base class for all of the drivers is fittingly called Driver. It re
 - **line_summing** - Get the number of detector lines summed to produce each image line
 - **detector_start_sample** - Get the detector sample corresponding to the first image sample
 - **detector_start_line** - Get the detector line corresponding to the first image line
-- Get ISIS NAIFKeywords
-    - Return dictionary of keywords and values/lists of values
-- Get sensor model version
-- Get focal length
-- Get the detector to focal plane transformations
+- **isis_naif_keywords** - Get the dictionary of keywords and values that ISIS creates and attaches to the label
+- **sensor_model_version** - Get version number of the sensor model the driver works with
+- **focal_length** - Get the focal length of the sensor
+- **focal2pixel_lines**, **focal2pixel_samples**, **pixel2focal_x**, and **pixel2focal_y** - Get the detector to focal plane transformations
 - Get the target body radii
 - Get the detector center
 - Get the USGSCSM distortion model
