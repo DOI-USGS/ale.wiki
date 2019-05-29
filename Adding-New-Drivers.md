@@ -19,7 +19,30 @@ Typically, any particular driver for any particular instrument only needs to def
 
 # Attributes and `__init__`
 
-The multiple inheritance structure of drivers makes setting attributes in `__init__` methods problematic. There is no guarantee that a particular mixin's `__init__` method will get called when a concrete driver is instantiated. For this reason, the base Driver class accepts a `props` argument that is a dictionary of attributes. Thus any attributes that would normally be set during `__init__` and accessed via `self.attribute` should instead be passed as an item in the `props` dictionary and accessed via `self.props['attribute']`. 
+The multiple inheritance structure of drivers makes setting attributes in `__init__` methods problematic. There is no guarantee that a particular mixin's `__init__` method will get called when a concrete driver is instantiated. For this reason, the base Driver class accepts a `props` argument that is a dictionary of attributes. Thus any attributes that would normally be set during `__init__` and accessed via `self.attribute` should instead be passed as an item in the `props` dictionary and accessed via `self.props['attribute']`.
+
+# Documentation
+
+We use [numpy style doc strings](https://numpydoc.readthedocs.io/en/latest/format.html) for the ALE python module. This means each function and class needs to have a doc string.
+
+The mix-in structure can become hard to parse and the scope of each mix-in is not directly clear from the code. To help with this, whenever a method uses an attribute/property the doc string for that function must state that and define what it expects that attribute/property to be. For example:
+
+```
+@property
+def ephemeris_start_time(self):
+    """
+    The start time for the image in ephemeris seconds past the J2000 epoch.
+
+    The method expects the spacecraft_clock_start_count attribute/property to be defined.
+    This must be the SCLK string for the start time of the image.
+
+    Returns
+    -------
+    float
+        The ephemeris seconds past the J2000 epoch at which the image started being captured.
+    """
+    return spice.scs2e(self.spacecraft_id, self.spacecraft_clock_start_count)
+```
 
 # Conventions
 
