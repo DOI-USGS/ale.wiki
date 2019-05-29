@@ -44,6 +44,41 @@ def ephemeris_start_time(self):
     return spice.scs2e(self.spacecraft_id, self.spacecraft_clock_start_count)
 ```
 
+# Multiple Inheritance and MRO
+
+The mix-in architecture of the concrete driver classes means we are using multiple inheritance. I.E. concrete driver classes all look like this:
+
+```
+class FooMissionBarInstrumentBazLabelBatData(BazLabel, BatData, Driver):
+    """
+    Concrete driver for the Bar instrument on the Foo missions when working with Baz labels and Bat data.
+    """
+```
+
+In Python, properties and methods are searched for in the defined class and then from left to right in the parent classes. So, in the example above, when you call `driver.prop` the parent classes are searched for a property called `prop` in the following order:
+
+1. **FooMissionBarInstrumentBazLabelBatData** - The child class is always searched first
+1. **BazLabel** - This is the left-most parent so it gets searched first
+1. **BatData** - This is the next parent
+1. **Driver** - This is the final parent and it gets searched last
+
+As soon as a property called `prop` is found, this process stops. So, if the **BazLabel** and **Driver** classes both have a property called `prop`, then only the `prop` from **BazLabel** will be called because it comes first in MRO.
+
+The most important thing to remember with your concrete driver is to have the **Driver** class come *last* in the multiple inheritance order. This, way all of the abstract methods in **Driver** will be overriden by your mix-ins. If we change our example class to:
+
+```
+class FooMissionBarInstrumentBazLabelBatData(Driver, BazLabel, BatData):
+    """
+    Concrete driver for the Bar instrument on the Foo missions when working with Baz labels and Bat data.
+    """
+```
+
+and call `driver.prop`, then the `prop` property from **Driver** will get called (which is an abstract method). In fact, you won't even be able to get to `driver.prop` because the following exception will be raised when `driver` is instantiated:
+
+```
+Can't instantiate abstract class FooMissionBarInstrumentBazLabelBatData with abstract methods props
+```
+
 # Conventions
 
 All driver classes are put into `ale/drivers/<mission name>_driver.py` where `<mission name>` is the name of the mission that the sensor was a part of.
