@@ -45,7 +45,7 @@ def test_target_name(driver):
         assert driver.target_name == 'VESTA'
 ```
 
-If only one return value for any give in mix-in is needed in a test, we can use the following format in order to return readability:
+If only one return value for any give in mix-in is needed in a test, we can use the following format in order to improve readability:
 
 ```
 @patch('ale.base.label_pds3.Pds3Label.instrument_host_id', 'DAWN')
