@@ -32,7 +32,7 @@ from ale.drivers.<file_to_be_tested_> import <Driver_to_be_tested>
 ```
 
 ### Using propertymock and patch to avoid reading from labels
-A concrete driver should be using the various mix-ins to extract the information for its attributes. So instead of having a label that we test on, we can use property mock and/or patch to change returned values so that we don't have to read from anything during these tests.
+A concrete driver should be using the various mix-ins to extract the information for its attributes whenever possible. So instead of having a label that we test on, we can use property mock and/or patch to change returned values so that we don't have to read from anything during these tests.
 
 If we need to test multiple return values of the same mix-in property in the same test, the following format works best:
 
@@ -60,4 +60,11 @@ The previous format also works for mocking the return value of several different
 @patch('ale.base.label_pds3.Pds3Label.filter_number', 2)
 def test_instrument_id(driver):
     assert driver.instrument_id == 'DAWN_1_FILTER_2'
+```
+
+In the case that the driver being tested must read directly from the label, we can use patch.dict to mock certain values in the label attribute like so: 
+
+```
+with patch.dict(driver.label, {'INSTRUMENT_ID':'123'}) as f:
+    assert ...
 ```
