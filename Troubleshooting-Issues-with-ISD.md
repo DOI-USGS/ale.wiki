@@ -1,4 +1,4 @@
-This document attempts to describe the various terms that are used in ALE, as well as how they are collected and implemented throughout.
+This document is a non-exhaustive collection of identified issues/concerns with the creation of a new ISD.
 
 ### Ephemeris Time
 ALE pulls the ephemeris times from the image labels. This does not, however, take light time into consideration, and therefore does not make correction for it.
