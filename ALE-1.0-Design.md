@@ -150,7 +150,5 @@ The concrete drivers are responsible for providing the following:
 
 * **sensor_name**
 * **platform_name**
-* **detector_start_sample**
-* **detector_start_line**
 * **sensor_model_version**
 * **isis_naif_keywords**
