@@ -48,8 +48,8 @@ The abstract base class for all of the drivers is fittingly called Driver. It re
 - **platform_name** - Get the name of the platform that the sensor is on. Usually this will be a spacecraft
 - **sample_summing** - Get the number of detector samples summed to produce each image sample
 - **line_summing** - Get the number of detector lines summed to produce each image line
-- **detector_start_sample** - Get the detector sample corresponding to the first image sample
-- **detector_start_line** - Get the detector line corresponding to the first image line
+- **detector_start_sample** - Get the detector sample corresponding to the first image sample. This is not abstract and returns 0
+- **detector_start_line** - Get the detector line corresponding to the first image line. This is not abstract and returns 0
 - **isis_naif_keywords** - Get the dictionary of keywords and values that ISIS creates and attaches to the label
 - **sensor_model_version** - Get version number of the sensor model the driver works with
 - **focal_length** - Get the focal length of the sensor
