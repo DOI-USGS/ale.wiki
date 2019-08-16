@@ -1,4 +1,4 @@
-### For the 1.0 release of ALE, we are moving to a slightly different architecture for the Python module.
+### For the 1.0 release of ALE, we are moving to a slightly different design for the Python module.
 
 # Overall Structure
 
@@ -38,6 +38,7 @@ The abstract base class for all of the drivers is fittingly called Driver. It re
 - **sun_position** - Get the position of the sun relative to the target
 - **ephemeris_start_time** - Get start ephemeris time for an image
 - **ephemeris_stop_time** - Get stop ephemeris time for an image
+- **ephemeris_center_time** - Get the center ephemeris time for an image. This is not abstract and is implemented as the average of the ephemeris start and ephemeris stop time
 - **image_lines** - Get the number of lines in the image
 - **image_samples** - Get the number of samples in the image
 - **sensor_frame_id** - Get the NAIF ID of the sensor reference frame
@@ -89,8 +90,8 @@ They are responsible for providing the following information:
 
 The following are mix-ins that handle auxiliary data:
 
-* SPICE
-* ISIS3AttachedSpice
+* NaifSpice
+* IsisSpice
 
 They are responsible for providing the following information:
 
@@ -105,7 +106,6 @@ They are responsible for providing the following information:
 * **pixel2focal_y**
 * **target_body_radii**
 * **ephemeris_start_time**
-* **ephemeris_stop_time**
 * **frame_chain**
 * **isis_naif_keywords** - This includes only the keywords common to all ISIS3 sensor models. All concrete drivers will need to override this.
 
@@ -113,8 +113,8 @@ They are responsible for providing the following information:
 
 The following are mix-ins that handle distortion models
 
-* TransverseDistortion
 * RadialDistortion
+* NoDistortion
 
 Any instrument specific distortion model should be implemented by that instrument's driver.
 
@@ -129,14 +129,12 @@ The following are mix-ins that handle what type of sensor a driver is for
 * LineScan
 * Framing
 
-The LineScan mix-in provides the following:
+These mix-ins provide the following:
 
+* **ephemeris_time**
 * **ephemeris_stop_time**
 * **line_scan_rate**
 
-The Framer mix-in provides the following:
-
-* **ephemeris_center_time**
 
 ## Concrete Drivers
 
