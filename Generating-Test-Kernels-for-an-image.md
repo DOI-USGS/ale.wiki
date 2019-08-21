@@ -73,3 +73,15 @@ To get the stop time as an SCLK string use the following call in spiceypy:
 `spice.sce2s(<the ID code for your spacecraft>, spice.scs2e(<the ID code for your spacecraft>, '<your starting SCLK string>') + <the exposure duration for the image>)`
 
 You can look up your spacecraft's id [here](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/naif_ids.html)
+
+## Replace the comments from your CKs
+The CKs can have really long comments so remove them with `commnt -d <your new CK file>`. Next, write your new comment to a text file. I'd suggest something like:
+
+```
+This CK is for testing with the image <your image file name>
+
+This CK was generated using the following command
+<your ckslicer command>
+```
+
+Then, attach the new comment with `commnt -a <your new CK file> <your text file>`.
