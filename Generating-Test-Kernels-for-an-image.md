@@ -40,7 +40,7 @@ For a framing instrument the stop time is start time + exposure duration. For a 
 ```
 
 ## Determine what reference frames are in your CKs
-CKs always end in the extension .bc so look for those files.
+CKs always end in the extension `.bc` so look for those files.
 
 Use the `ckbrief` utility to see which frames are in each CK. The Object is the frame ID
 
@@ -60,8 +60,8 @@ Object:  -236000
 
 ## Slice the CKs
 For each frame in each CK extract the information for that frame for the image time. Use the ckslicer tool which you will need to download from [NAIF's website](https://naif.jpl.nasa.gov/naif/utilities.html). The ckslicer usage docs are quite good. Here's what to pass for the arguments:
-* -LSK : your leapsecond file. It should look like naif####.tls
-* -SCLK : your sclk file. It should end in .tsc
+* -LSK : your leapsecond file. It should look like `naif####.tls`
+* -SCLK : your sclk file. It should end in `.tsc`
 * -INPUTCK : the name of the CK you are extracting from
 * -OUTPUTCK : The name of the file you are putting the information in
 * -ID : The NAIF ID of the frame you are extracting the information for
@@ -85,3 +85,6 @@ This CK was generated using the following command
 ```
 
 Then, attach the new comment with `commnt -a <your new CK file> <your text file>`.
+
+## Convert your CKs to transfer format
+Use the command `toxfr <your new CK file>` to convert the files. They should come out with the extension `.xc`.
