@@ -1,0 +1,73 @@
+# Example data is at `/work/users/jmapel/ale_kern_data`
+
+## Pick and image and spiceinit it
+`spiceinit from=EN1072174528M.cub`
+
+## Copy all of the kernels listed in the kernel group of the image
+```
+  Group = Kernels
+    NaifIkCode                = -236820
+    LeapSecond                = $base/kernels/lsk/naif0012.tls
+    TargetAttitudeShape       = $messenger/kernels/pck/pck00010_msgr_v23.tpc
+    TargetPosition            = (Table, $messenger/kernels/tspk/de423s.bsp)
+    InstrumentPointing        = (Table,
+                                 $messenger/kernels/ck/msgr_1504_v01.bc,
+                                 $messenger/kernels/ck/msgr_mdis_sc040812_1504-
+                                 30v1.bc,
+                                 $messenger/kernels/ck/msgr_mdis_gm040819_1504-
+                                 30v1.bc, $messenger/kernels/fk/msgr_v231.tf)
+    Instrument                = $messenger/kernels/ik/msgr_mdis_v160.ti
+    SpacecraftClock           = $messenger/kernels/sclk/messenger_2548.tsc
+    InstrumentPosition        = (Table,
+                                 $messenger/kernels/spk/msgr_20040803_20150430-
+                                 _od431sc_2.bsp)
+    InstrumentAddendum        = $messenger/kernels/iak/mdisAddendum009.ti
+    ShapeModel                = Null
+    InstrumentPositionQuality = Reconstructed
+    InstrumentPointingQuality = Reconstructed
+    CameraVersion             = 2
+  End_Group
+```
+
+## Determine the start and end time for the image
+Always use the SCLK string for the start time
+
+For a framing instrument the stop time is start time + exposure duration. For a line scan instrument the stop time is the start time + exposure duration * number of lines
+
+```
+    SpacecraftClockCount  = 2/0072174528:989000
+    ExposureDuration      = 1 <MS>
+```
+
+## Determine what reference frames are in your CKs
+CKs always end in the extension .bc so look for those files.
+
+Use the `ckbrief` utility to see which frames are in each CK. The Object is the frame ID
+
+```
+(ale) igswzawglt1183:data jmapel$ ckbrief msgr_mdis_sc040812_150430v1.bc
+ 
+CKBRIEF -- Version 6.1.0, June 27, 2014 -- Toolkit Version N0066
+ 
+ 
+Summary for: msgr_mdis_sc040812_150430v1.bc
+ 
+Object:  -236000
+  Interval Begin ET        Interval End ET          AV
+  ------------------------ ------------------------ ---
+  NEED LSK AND SCLK FILES  NEED LSK AND SCLK FILES  Y
+```
+
+## Slice the CKs
+For each frame in each CK extract the information for that frame for the image time. Use the ckslicer tool which you will need to download from [NAIF's website](https://naif.jpl.nasa.gov/naif/utilities.html). The ckslicer usage docs are quite good. Here's what to pass for the arguments:
+* -LSK : your leapsecond file. It should look like naif####.tls
+* -SCLK : your sclk file. It should end in .tsc
+* -INPUTCK : the name of the CK you are extracting from
+* -OUTPUTCK : The name of the file you are putting the information in
+* -ID : The NAIF ID of the frame you are extracting the information for
+* -TIMETYPE : SCLK
+* -START : The starting SCLK string
+* -STOP : The ending SCLK string
+
+To get the stop time as an SCLK string use the following call in spiceypy:
+`spice.sce2s(<the [ID code](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/naif_ids.html) for your spacecraft>, spice.scs2e(<the [ID code](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/naif_ids.html) for your spacecraft>, '<your starting SCLK string>') + <the exposure duration for the image>)`
