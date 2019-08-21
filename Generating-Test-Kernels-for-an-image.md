@@ -70,4 +70,6 @@ For each frame in each CK extract the information for that frame for the image t
 * -STOP : The ending SCLK string
 
 To get the stop time as an SCLK string use the following call in spiceypy:
-`spice.sce2s(<the [ID code](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/naif_ids.html) for your spacecraft>, spice.scs2e(<the [ID code](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/naif_ids.html) for your spacecraft>, '<your starting SCLK string>') + <the exposure duration for the image>)`
+`spice.sce2s(<the ID code for your spacecraft>, spice.scs2e(<the ID code for your spacecraft>, '<your starting SCLK string>') + <the exposure duration for the image>)`
+
+You can look up your spacecraft's id [here](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/naif_ids.html)
