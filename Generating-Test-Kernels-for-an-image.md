@@ -39,6 +39,8 @@ For a framing instrument the stop time is start time + exposure duration. For a 
     ExposureDuration      = 1 <MS>
 ```
 
+# CKs
+
 ## Determine what reference frames are in your CKs
 CKs always end in the extension `.bc` so look for those files.
 
@@ -88,3 +90,29 @@ Then, attach the new comment with `commnt -a <your new CK file> <your text file>
 
 ## Convert your CKs to transfer format
 Use the command `toxfr <your new CK file>` to convert the files. They should come out with the extension `.xc`.
+
+# SPKs
+
+## Determine your spacecraft and target IDs
+You need to find the ID of your spacecraft and target. Look on Naif's website.
+
+## Slice the SPKs
+To slice the SPKs, use spkmerge with a config file. You will need two config files; one for the spacecraft and one for the target. The config files should look like this:
+
+```
+LEAPSECONDS_KERNEL     = <Your LSK kernel>
+      SPK_KERNEL             = <the SPK your are creating>
+         SOURCE_SPK_KERNEL   = <the SPK your are extracting from>
+            INCLUDE_COMMENTS = no
+            BODIES              = <the ID code of either your spacecraft or target>
+            BEGIN_TIME          = <the start time of your image as a UTC string>
+            END_TIME            = <the stop time of your image as a UTC stirng>
+```
+
+To get the UTC strings use the following line in spiceypy:
+`spice.et2utc(spice.scs2e(<your spacecraft ID>, '<your SCLK string>'), 'c', <How many decimals past the second you want>)`
+I recommend at least 3 decimals past the second. IE:
+```
+>>> spice.et2utc(spice.scs2e(-236, '2/0072174528:989000'), 'c', 3)
+'2015 APR 24 04:42:19.666'
+```
