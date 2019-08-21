@@ -116,3 +116,6 @@ I recommend at least 3 decimals past the second. IE:
 >>> spice.et2utc(spice.scs2e(-236, '2/0072174528:989000'), 'c', 3)
 '2015 APR 24 04:42:19.666'
 ```
+
+## Convert your SPKs to transfer format
+Use the command `toxfr <your new SPK file>` to convert the files. They should come out with the extension `.xsp`.
