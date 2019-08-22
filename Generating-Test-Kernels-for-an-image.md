@@ -39,6 +39,9 @@ For a framing instrument the stop time is start time + exposure duration. For a 
     ExposureDuration      = 1 <MS>
 ```
 
+You will also need to account for light time correction. See this gist for an example and code:
+https://gist.github.com/jessemapel/d99db43cbf7fe9277d4def638532d053
+
 # CKs
 
 ## Determine what reference frames are in your CKs
