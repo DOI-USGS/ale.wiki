@@ -4,7 +4,7 @@ ISIS relies on ALE for generating Image Support Data (ISD) JSON strings for its 
 
 This document lists out some of the issues between the three tools a possible solution.
 
-## Software Roles and Requirements 
+## Software Requirements and Conflicts 
 
 ### ALE 
 The Abstraction Library for Ephemerides, ALE's role is to consolidate the complexities of generating Image Support Data (ISDs) from multiple missions given various serialization formats through a collection of instrument-specific drivers and output formatters. There is some syntax sugar in the form of the `ale.load` function which can be used a single entry point without knowing specific driver names. Ale was originally designed to only use image labels to generate ISD strings but we discovered that some missions will need access to image binary data, not simply labels. For example, HRSC exposure times are acquired from prefix bytes in the image binaries, it's possible other missions will have similar problems in the future.
