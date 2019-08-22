@@ -1,6 +1,6 @@
 # Overview 
 
-ISIS relies on ALE for generating Image Support Data (ISD) JSON strings for its cube image format. Additionally, [Pfeffernusse](https://github.com/USGS-Astrogeology/pfeffernusse) exists on top of ALE to expose ALE's functionality as a RESTful web service. We must keep the needs of ISIS and Pfeffernusse in mind when designing ALE's interface as they are primary consumers of ALE. As we move to accomplish the work detailed on [ISIS3's spice modularization RFC](https://github.com/USGS-Astrogeology/ISIS3/wiki/RFC-3:-Spice-Modularization) we need to determine the best way to re-design parts of the three libraries to make sure the ALE integration into ISIS goes smoothly. 
+ISIS relies on ALE for generating Image Support Data (ISD) JSON strings for its cube image format. [Pfeffernusse](https://github.com/USGS-Astrogeology/pfeffernusse) exists on top of ALE to expose ALE's functionality as a RESTful web service. We must consider the needs of ISIS and Pfeffernusse when designing ALE's interface as they are primary consumers of ALE. As we move to accomplish the work detailed on [ISIS3's spice modularization RFC](https://github.com/USGS-Astrogeology/ISIS3/wiki/RFC-3:-Spice-Modularization) we need to determine the best way to re-design parts of the three libraries to make sure ALE integration into ISIS goes smoothly. 
 
 This document lists out some of the issues between the three tools a possible solution.
 
