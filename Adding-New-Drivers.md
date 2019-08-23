@@ -17,6 +17,10 @@ Typically, any particular driver for any particular instrument only needs to def
 
 > **WARNING: Remember Your Method Resolution Order** When inheriting from a combination of classes, be aware of what methods you are inheriting. [Method resolution order](https://www.python.org/download/releases/2.3/mro/) (MRO) is important when inheriting from classes in cases where two or more of the parent classes define the same method. Otherwise you might end up with strange errors. The TLDR on Python MRO: Methods are prioritized right to left. So `class MdisPds3Driver(PDS3, Spice)` would override methods in the `Spice` class in favor of methods in `PDS3` in a case where the two have the same method defined.  
 
+# Attributes and `__init__`	
+
+The multiple inheritance structure of drivers makes setting attributes in `__init__` methods problematic. There is no guarantee that a particular mixin's `__init__` method will get called when a concrete driver is instantiated. For this reason, the base Driver class accepts a `props` argument that is a dictionary of attributes. Thus any additional attributes that would normally be set during `__init__` required by a particular driver or mix-in to be accessed via `self.attribute` should instead be passed as an item in the `props` dictionary and accessed via `self._props['attribute']`.
+
 # Documentation
 
 We use [numpy style doc strings](https://numpydoc.readthedocs.io/en/latest/format.html) for the ALE python module. This means each function and class needs to have a doc string.
