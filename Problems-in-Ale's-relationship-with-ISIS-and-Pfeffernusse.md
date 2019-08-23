@@ -23,6 +23,7 @@ ALE will now use file paths instead of only labels. This will give ALE access to
 Pros:
   * Makes ALE more robust to future missions
   * Maintains Label only support for missions that do not require labels 
+
 Cons: 
   * String labels will not be supported 
 
@@ -31,7 +32,8 @@ Sending large image files over the wire is not practical, therefore Pfeffernusse
 
 Pros: 
   * Label only support is maintained 
-Con: 
+
+Cons: 
   * Pfeffernusse can only support a subset of instruments. 
 
 ### ALE now has priority ordering of drivers
@@ -39,6 +41,7 @@ ALE's `ALE.load` function will change to have a priority ordering of drivers ens
 
 Pros: 
  * `ale.load` doesn't change it's interface, still uses built-in C++ types for params. 
+
 Cons:
  * ISIS still has no explicit control of which driver is loaded.
  * Debugging will still be a challenge. 
@@ -51,6 +54,7 @@ Give `ale.load` Pfeffernusse's rest interface into a Python function and make it
 Pros: 
   * clean interface 
   * C++ friendly 
+
 Cons: 
   * doesn't address the binary problem, non-starter for ISIS
   * Pfeffernusse's Swagger spec now in ALE   
@@ -60,6 +64,7 @@ Images with binaries can be processed and used as input into `ale.load`
 
 Pros:
   * Pfeffernusse can now support HRSC and similar missions 
+
 Cons:
   * Complicates C++ interface making ISIS potentially more brittle on the C++ side.  
   * Requires ISIS to call snowflake functions based on missions.  
