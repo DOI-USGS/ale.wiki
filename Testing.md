@@ -1,3 +1,17 @@
+# Running pytest within ALE
+First ensure that you have a version of pytest installed. This can be easily installed into a conda environment (the environment used to build ale might be a good option) by activating the environment and running the command:
+```
+conda install -c conda-forge pytest
+```
+You may run the pytest command either on the tests/pytests directory to run tests from all files within the directory, or on an individual file within the directory with the following commands:
+```
+# This will run all ale pytests
+pytest <path>/<to>/<repository>/tests/pytests
+
+# This will run tests only within the test_util.py file
+pytest <path>/<to>/<repository>/tests/pytests/test_util.py
+```
+
 # Testing concrete drivers with pytest
 In a concrete driver test, all functions or attributes declared in the concrete driver class itself should be tested. You don't need to worry about testing the inherited functions or attributes since they will be tested elsewhere. 
 The python file itself should be named 'test_<file_to_be_tested>.py' (i.e. test_cassini_drivers.py).
