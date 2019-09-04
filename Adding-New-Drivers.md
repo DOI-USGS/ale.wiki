@@ -9,7 +9,7 @@ A particular instrument driver is simply a class which combines these generic cl
 
 Typically, any particular driver for any particular instrument only needs to define:
  * `sensor_name` : The name of the instrument, I.E. MDIS
- * `sensor_platform` : The name of the platform the instrument is on, I.E. MESSENGER
+ * `platform_name` : The name of the platform the instrument is on, I.E. MESSENGER
  * `sensor_model_version` : The version number for the sensor model the driver supports
  * `isis_naif_keywords` : The keywords that get queried from text NAIF SPICE kernels. This is for compatibility with ISIS sensor models.
 
