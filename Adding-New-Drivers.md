@@ -11,6 +11,7 @@ Typically, any particular driver for any particular instrument only needs to def
  * `sensor_name` : The name of the instrument, I.E. MDIS
  * `sensor_platform` : The name of the platform the instrument is on, I.E. MESSENGER
  * `sensor_model_version` : The version number for the sensor model the driver supports
+ * `isis_naif_keywords` : The keywords that get queried from text NAIF SPICE kernels
 
  
 > **REMEMBER** In exceptional cases, you will need to override properties from the base classes in cases where a particular instrument has unique ways to acquire otherwise common keys.
