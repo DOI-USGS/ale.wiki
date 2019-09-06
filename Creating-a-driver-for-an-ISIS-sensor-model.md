@@ -1,13 +1,27 @@
-1. Pick your sensor model. Some sensor models cover multiple instruments so watch out for that!
-1. Find a cube to use as a test image. You will want a spiceinit’d and unspiceinit’d version of the cube. Go to PILOT and find an image. Test cubes are also in `$ISIS3DATA/mission_name/testData/`. For example, `/usgs/cpkgs/isis3/data/messenger/testData/EW0031509051D.cub` is a spiceinit’d MDIS WAC cube
-1. Extract kernels from the spiceinit’d cube and convert them to transfer format
-1. Extract the information we need from  the spiceinit’d cube. We need the following:
+## Pick your sensor model.
+
+Some sensor models cover multiple instruments so watch out for that! For example, the MDIS sensor model in ISIS supports both NAC and WAC images.
+
+## Find a cube to use as a test image.
+
+You will want a spiceinit’d and unspiceinit’d version of the cube. Go to PILOT and find an image. Test cubes are also in `$ISIS3DATA/mission_name/testData/`. For example, `/usgs/cpkgs/isis3/data/messenger/testData/EW0031509051D.cub` is a spiceinit’d MDIS WAC cube
+
+## Extract kernels from the spiceinit’d cube and convert them to transfer format.
+
+You can use the kernel slicing notebook to do this.
+
+## Extract the information we need from  the spiceinit’d cube.
+
+We need the following:
   1. InstrumentPointing Table
   1. InstrumentPosition Table
   1. BodyRotation Table
   1. SunPosition Table
   1. NaifKeywords Object
-Create a json object to test against. For example here’s the InstrumentPointing table from `EW0031509051D.cub`:
+
+## Create a json object to test against.
+
+For example here’s the InstrumentPointing table from `EW0031509051D.cub`:
 
 ```
 Object = Table
@@ -59,5 +73,52 @@ This should look like the following in the to_isis json output
 ```
 
 You do not need to worry about StartByte, Bytes, Records, ByteOrder, FrameTypeCode, Description, or Kernels. The ISIS table code and spiceinit will handle those.
-1. Create a load test that uses the label of the unspiceinit’d cube and the kernels from the spiceinit’d cube.
-Start writing your driver
+
+## Create a load test
+
+Create a load test using the test data you got from the cube. Create a fixture with your JSON test data and then your actual test should look somewhat like this:
+
+```
+@pytest.mark.parametrize("label_type", ['isis3'])
+@pytest.mark.parametrize("formatter", ['isis'])
+def test_load(test_kernels, label_type, formatter, isis_compare_dict):
+    label_file = get_image_label('st_2385617364_x', label_type)
+    isd_str = ale.loads(label_file, props={'kernels': test_kernels}, formatter=formatter)
+    isd_obj = json.loads(isd_str)
+
+    assert compare_dicts(isd_obj, isis_compare_dict) == []
+```
+
+If this test fails, you will get an error that no driver exists for the image. So, while creating the driver, it may be useful to directly call the driver and formatter. That looks like this:
+
+```
+@pytest.mark.parametrize("label_type", ['isis3'])
+@pytest.mark.parametrize("formatter", ['isis'])
+def test_load(test_kernels, label_type, formatter, isis_compare_dict):
+    
+    class AleJsonEncoder(json.JSONEncoder):
+        def default(self, obj):
+            if isinstance(obj, set):
+                return list(obj)
+            if isinstance(obj, np.integer):
+                return int(obj)
+            elif isinstance(obj, np.floating):
+                return float(obj)
+            elif isinstance(obj, np.ndarray):
+                return obj.tolist()
+            elif isinstance(obj, datetime.date):
+                return obj.isoformat()
+            return json.JSONEncoder.default(self, obj)
+
+    label_file = get_image_label('st_2385617364_x', label_type)
+    with HayabusaAmicaIsisLabelNaifSpiceDriver(label_file, props={'kernels': test_kernels}) as driver:
+        isd_str = json.dumps(to_isis(driver), cls=AleJsonEncoder)
+    isd_obj = json.loads(isd_str)
+
+    assert compare_dicts(isd_obj, isis_compare_dict) == []
+```
+
+You need to define the encoder class to ensure the JSON dumps call homogenizes all of the data.
+
+## Start writing your driver
+
