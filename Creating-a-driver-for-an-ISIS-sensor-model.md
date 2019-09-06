@@ -122,3 +122,4 @@ You need to define the encoder class to ensure the JSON dumps call homogenizes a
 
 ## Start writing your driver
 
+See [Adding New Drivers](Adding-New-Drivers) for how to do this part.
