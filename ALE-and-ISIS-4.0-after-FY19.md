@@ -57,3 +57,34 @@ We still plan to add support for every sensor in ISIS to ALE. In an effort to ge
 * NewHorizonsMvicFramerCamera
 * NewHorizonsLeisaCamera
 * NewHorizonsMvicTdiCamera
+
+## Group 2
+* Chandrayaan1M3Camera
+* KaguyaMiCamera
+* KaguyaTcCamera
+* Outer Planets
+* IssNACamera
+* IssWACamera
+* SsiCamera
+* VimsCamera
+* DawnFcCamera
+* DawnVirCamera
+* RosettaOsirisCamera
+* RosettaVirtisCamera
+* HayabusaAmicaCamera
+* HayabusaNirsCamera
+
+## Group 3
+* ApolloMetricCamera
+* ApolloPanoramicCamera
+* HiresCamera
+* LoHighCamera
+* LoMediumCamera
+* LwirCamera
+* MsiCamera
+* UvvisCamera
+* VikingCamera
+* Mariner10Camera 
+* NirCamera
+* MocNarrowAngleCamera
+* mocWideAngleCamera
