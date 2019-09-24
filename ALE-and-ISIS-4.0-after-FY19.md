@@ -39,3 +39,21 @@ Before the ISIS 4.0 release we plan to add support for the following sensors:
 We still plan to add support for every sensor in ISIS to ALE. In an effort to get the sensors we expect users to be most interested in supported first we've divided the ISIS sensor models into three groups. We plan to add support for group 1 first, followed by group 2 and finally group 3. **These groups have been initially decided by the development team, but we are looking for user feedback on which sensor models are the highest priority for the community.**
 
 ## Group 1
+* LroNarrowAngleCamera
+* LroWideAngleCamera
+* MiniRF
+* CrismCamera 
+* CTXCamera
+* HiriseCamera
+* MarciCamera
+* HrscCamera
+* ThemisIrCamera
+* ThemisVisCamera
+* TgoCassisCamera
+* JunoCamera
+* Hyb2OncCamera
+* OsirisRexOcamsCamera
+* NewHorizonsLorriCamera
+* NewHorizonsMvicFramerCamera
+* NewHorizonsLeisaCamera
+* NewHorizonsMvicTdiCamera
