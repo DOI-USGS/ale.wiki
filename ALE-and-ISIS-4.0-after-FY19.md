@@ -20,7 +20,7 @@ A side effect of this decisions is that cubes spiceinit'd in ISIS 4.0 will work 
 
 # ISIS and ALE right now
 
-ISIS currently uses ALE for the following sensors:
+ISIS (dev) currently uses ALE for the following sensors:
 
 * Voyager 1 NAC
 * Voyager 1 WAC
@@ -41,12 +41,12 @@ We still plan to add support for every sensor in ISIS to ALE. In an effort to ge
 ## Group 1
 * LroNarrowAngleCamera
 * LroWideAngleCamera
-* MiniRF
 * CrismCamera 
 * CTXCamera
 * HiriseCamera
-* MarciCamera
 * HrscCamera
+* KaguyaMiCamera
+* KaguyaTcCamera
 * ThemisIrCamera
 * ThemisVisCamera
 * TgoCassisCamera
@@ -60,8 +60,8 @@ We still plan to add support for every sensor in ISIS to ALE. In an effort to ge
 
 ## Group 2
 * Chandrayaan1M3Camera
-* KaguyaMiCamera
-* KaguyaTcCamera
+* MarciCamera
+* MiniRF
 * Outer Planets
 * IssNACamera
 * IssWACamera
