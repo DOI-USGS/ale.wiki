@@ -26,12 +26,12 @@ ISIS (dev) currently uses ALE for the following sensors:
 * Voyager 1 WAC
 * Voyager 2 NAC
 * Voyager 2 WAC
+* MRO CTX
 * MESSENGER MDIS NAC
 
 Before the ISIS 4.0 release we plan to add support for the following sensors:
 
 * MESSENGER MDIS WAC
-* MRO CTX
 * TGO CaSSIS
 
 # The future of ALE
