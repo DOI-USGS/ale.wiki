@@ -30,13 +30,13 @@ ISIS (dev) currently uses ALE for the following sensors:
 * MESSENGER MDIS NAC
 * New Horizons Lorri Camera
 * Viking 1 & 2 vis cameras A & B
+* Juno JunoCam
 
 Before the ISIS 4.0 release we plan to add support for the following sensors:
 
 * TGO CaSSIS
 * Mars Odyssey THEMIS IR
 * Mars Odyssey THEMIS Vis
-* Juno JunoCam
 * Mars Express HRSC
 * Hayabusa 2 ONC
 
