@@ -28,11 +28,17 @@ ISIS (dev) currently uses ALE for the following sensors:
 * Voyager 2 WAC
 * MRO CTX
 * MESSENGER MDIS NAC
+* New Horizons Lorri Camera
+* Viking 1 & 2 vis cameras A & B
 
 Before the ISIS 4.0 release we plan to add support for the following sensors:
 
-* MESSENGER MDIS WAC
 * TGO CaSSIS
+* Mars Odyssey THEMIS IR
+* Mars Odyssey THEMIS Vis
+* Juno JunoCam
+* Mars Express HRSC
+* Hayabusa 2 ONC
 
 # The future of ALE
 
@@ -42,18 +48,10 @@ We still plan to add support for every sensor in ISIS to ALE. In an effort to ge
 * LroNarrowAngleCamera
 * LroWideAngleCamera
 * CrismCamera 
-* CTXCamera
 * HiriseCamera
-* HrscCamera
 * KaguyaMiCamera
 * KaguyaTcCamera
-* ThemisIrCamera
-* ThemisVisCamera
-* TgoCassisCamera
-* JunoCamera
-* Hyb2OncCamera
 * OsirisRexOcamsCamera
-* NewHorizonsLorriCamera
 * NewHorizonsMvicFramerCamera
 * NewHorizonsLeisaCamera
 * NewHorizonsMvicTdiCamera
@@ -83,7 +81,6 @@ We still plan to add support for every sensor in ISIS to ALE. In an effort to ge
 * LwirCamera
 * MsiCamera
 * UvvisCamera
-* VikingCamera
 * Mariner10Camera 
 * NirCamera
 * MocNarrowAngleCamera
