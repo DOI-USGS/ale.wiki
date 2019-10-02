@@ -1,3 +1,7 @@
+# This page is now out of date and only kept here for legacy links
+
+See https://astrodiscuss.usgs.gov/t/ale-and-isis-4-0-after-fy19/
+
 # ALE integration into ISIS 4.0
 
 During the planning and proposal of ALE and the SPICE Refactor project we established a clean cut over from the current kernel loading and querying logic to ALE. In order to get the new logic into production, we are instead going to be gradually moving sensors over to using ALE.
