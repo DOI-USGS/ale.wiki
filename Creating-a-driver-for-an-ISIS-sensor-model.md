@@ -4,7 +4,7 @@ Some sensor models cover multiple instruments so watch out for that! For example
 
 ## Find a cube to use as a test image.
 
-You will want a spiceinit’d and unspiceinit’d version of the cube. Go to PILOT and find an image. Test cubes are also in `$ISIS3DATA/mission_name/testData/`. For example, `/usgs/cpkgs/isis3/data/messenger/testData/EW0031509051D.cub` is a spiceinit’d MDIS WAC cube
+You will want a spiceinit’d and unspiceinit’d version of the cube. Go to PILOT and find an image. Test cubes are also in `$ISIS3ATA/mission_name/testData/`. For example, `/usgs/cpkgs/isis3/isis_data/messenger/testData/EW0031509051D.cub` is a spiceinit’d MDIS WAC cube
 
 ## Extract kernels from the spiceinit’d cube and convert them to transfer format.
 
