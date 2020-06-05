@@ -24,7 +24,7 @@ While this will contain more information than you absolutely need it's the struc
 ### Set Spice Root
 Once these kernels and metakernels are accessible, the `ALESPICEROOT` environment variable will need to be set which will be whatever directory your data is sitting in. (The data directory being something like `/Path/to/data/` where `mro-m-spice-6-v1.0` would be sitting under that path.)
 
-For people internel to the USGS:
+For people internal to the USGS:
 
 Add the following to your .bashrc:
 
