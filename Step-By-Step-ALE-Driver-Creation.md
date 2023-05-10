@@ -1,8 +1,5 @@
 # Step by Step ALE Driver Creation
 
-> ``⚠️`` **_Warning_**  
-> As of 2/22/23, this is a new document and has not been reviewed. If you are knowledgeable in ALE, please review it, make any necessary changes, and remove this notice.
-
 How to write an ALE driver for an instrument that is already implemented in ISIS.  For these instructions, bracketted text should be replaced by names specific to your data/instruments.
 1. ISIS Prerequisites
    - [Connect to the ISIS data area](https://code.chs.usgs.gov/asc/ASC_Software_Docs/-/blob/main/ISIS/How%20To%20-%20Mount%20Shared%20ISIS%20Data%20and%20Test%20Data.md). (Internal link, connect to VPN to view)
