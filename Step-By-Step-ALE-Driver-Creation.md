@@ -118,7 +118,7 @@ How to write an ALE driver for an instrument that is already implemented in ISIS
 
 ### ISIS test Cubes
 - Cubes contain metadata and an image from a spacecraft.
-- `isisDataArea/isis_testData/isis/[spacecraftname]/unitTestData`
+- `isisDataArea/isis_testData/isis/src/[spacecraftname]/unitTestData`
 
 ### Generating Cubes
 - If the cube you want is absent, generate it with an [ISIS program, documented here](https://isis.astrogeology.usgs.gov/Application/index.html).  
