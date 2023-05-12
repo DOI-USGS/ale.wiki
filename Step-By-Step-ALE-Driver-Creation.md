@@ -88,6 +88,9 @@ How to write an ALE driver for an instrument that is already implemented in ISIS
        - Your test Cube
        - The `isis_data` directory from the ISIS remote data area
        - An output directory
+   - ⚠️ After slicing the kernels, remove any absolute paths (especially paths including /Users/yourusername/):
+     - From the kernel slicing Jupyter Notebook and its output
+     - From the transfer kernels
    ***
 1. Copy Test Data
    - In `tests/pytests/data`, make a directory named after your test cube.
