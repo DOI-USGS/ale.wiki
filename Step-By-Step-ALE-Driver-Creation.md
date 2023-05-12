@@ -90,7 +90,7 @@ How to write an ALE driver for an instrument that is already implemented in ISIS
        - An output directory
    - ⚠️ After slicing the kernels, remove any absolute paths (especially paths including /Users/yourusername/):
      - From the kernel slicing Jupyter Notebook and its output
-     - From the transfer kernels
+     - From the transfer kernels (it is safe to delete the metadata fields that include your absolute paths)
    ***
 1. Copy Test Data
    - In `tests/pytests/data`, make a directory named after your test cube.
