@@ -182,8 +182,8 @@ Possibly from the instrument Kernel: see if the CENTER is in the middle of the s
 
 ### instrument_id
 lookup_table = {A:B}
-A - look in cube label (`isis_testdata/isis/src/[spacecraft name]/unitTestData`)
-B - Google “NAIF SPICE Integer ID” and Ctrl + F the spacecraft name, OR look in the kernel for a more specific ID that might also include the instrument.
+- A - look in cube label (`isis_testdata/isis/src/[spacecraft name]/unitTestData`)
+- B - Google “NAIF SPICE Integer ID” and Ctrl + F the spacecraft name, OR look in the kernel for a more specific ID that might also include the instrument.
 
 ### sensor_model_version
 Usually just returns 1.
