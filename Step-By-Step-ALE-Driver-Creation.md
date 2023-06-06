@@ -35,6 +35,9 @@ How to write an ALE driver for an instrument that is already implemented in ISIS
    - See [Data Sources](#data-sources) for where to find Kernels and Cubes
    - Copy a Cube (and maybe the Kernels as well) to a local data area for testing.
      - Ideally, use an uninitialized cub (not a lvl2 or lvl3).
+       - Level 0 - has spice data attached
+       - Level 1 - ingested with no processing
+       - Levels 2 & 3 - projected
      - Open up the Cube in a text editor to make sure it is a Cube from the right instrument.
    - In the local data area, make 2 copies of the Cube for testing, one with ALE and one with ISIS
         ```sh
