@@ -91,6 +91,7 @@ How to write an ALE driver for an instrument that is already implemented in ISIS
        - Your test Cube
        - The `isis_data` directory from the ISIS remote data area
        - An output directory
+     - *Note:* Requires NAIF program `ckslicer` ([MacOS](https://naif.jpl.nasa.gov/naif/utilities_MacIntel_OSX_64bit.html)) [internal devs may need to contact IT to install the software on their machine]
    - ⚠️ After slicing the kernels, remove any absolute paths (especially paths including /Users/yourusername/):
      - From the kernel slicing Jupyter Notebook and its output
      - From the transfer kernels (it is safe to delete the metadata fields that include your absolute paths)
