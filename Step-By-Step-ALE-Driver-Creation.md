@@ -202,9 +202,13 @@ Usually just returns 1.
 
 1. In the last cell of the `KernelSlice.ipynb` Jupyter Notebook, is the `kernels` command.  As the last step of the Kernel Slicing, run this command to generate a list of the necessary Kernels.
 
-1. For any Binary Kernels ending in `.bsp` or `.bc`, the `.xsp` and `.xc` Transfer Kernels generated in the Kernel Slicing output directory should take their place in the ALE test data for your instrument.
+1. For any Binary Kernels ending in `.bsp` or `.bc`, the `.xsp` and `.xc`, Transfer Kernels generated in the Kernel Slicing output directory should take their place in the ALE test data for your instrument.
 
 1. For the rest of the Kernels listed (not ending in `.bsp` or `.bc`), copy them into the the ALE test data for your instrument.
+
+1. Check if your test data folder is missing kernels (like `fk` and `sclk`) and copy those kernels from the `isis_data` area into your test data folder.
+
+1. Copy/paste the `naif0012.tls` kernel from another ALE test data area.
 
 1. Finally, the isis label (that we made with catlab, ending in `_isis.lbl`) is needed as truth data.  Copy it into the ALE test data directory
 
