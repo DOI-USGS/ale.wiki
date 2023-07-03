@@ -69,6 +69,35 @@ How to write an ALE driver for an instrument that is already implemented in ISIS
    - Run spiceinit on the ALE cube (`spiceinit from= [cubename].ale.cub`)
    - Look for errors from the ale driver (`[spacecraftname]_driver.py`).  This should let you see what methods haven't been covered by mixins. You will need to write these methods yourself in the driver.
    - Based on the errors you receive, add necessary methods, test, and repeat until spiceinit succeeds with the ale driver and outputs a cube from `source = ale` (and not `source = isis`).
+      - To set your ISIS conda environment to use your local ALE instance:
+        ```
+        # Activate your ISIS conda environment
+        $ conda activate isis3
+
+        # Check which ALE dependency ISIS is using
+        $ conda list ale
+
+        # Remove only ALE and not its dependencies
+        $ conda remove --force ale
+
+        # Install dev build to ISIS's conda dir
+        $ cd <path-to-ale-repo>/ale/build
+        $ rm -rf CMakeCache.txt
+        $ cmake .. -DCMAKE_INSTALL_PREFIX=$CONDA_PREFIX/
+        $ make
+        $ make install
+        $ cd ..
+        $ python setup.py develop
+
+        # Rebuild ISIS to point to dev build
+        $ cd ../ISIS3/build
+        $ rm -rf CMakeCache.txt
+        $ cmake -DJP2KFLAG=ON -Gninja <path-to-isis-repo>/ISIS3/isis
+        $ ninja -j24
+
+        # Verify ALE dependency is dev build
+        $ conda list ale
+        ```
    ***
 1. Compare Ale Cube to ISIS Cube
    - Generate Labels for the ISIS and ALE Cubes
