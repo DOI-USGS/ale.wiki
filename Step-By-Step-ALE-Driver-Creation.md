@@ -113,7 +113,7 @@ How to write an ALE driver for an instrument that is already implemented in ISIS
    ***
 1. Slice the Kernels
    
-   The Kernel Slicing notebook uses ckslicer, spkmerge, and toxfr from the [NAIF Toolkit Utilities](https://naif.jpl.nasa.gov/naif/utilities.html).  If the Kernel Slicing notebook fails, you can slice the kernels manually with the appropriate commands (see the user guides on the NAIF Toolkit Utilities page).  
+   The Kernel Slicing notebook uses ckslicer, spkmerge, and toxfr from the [NAIF Toolkit Utilities](https://naif.jpl.nasa.gov/naif/utilities.html).  It attempts to extract info from the .cub/kernels to automatically generate the arguments needed to slice the kernels.  If the Kernel Slicing notebook fails, you can slice the kernels manually by running the utilities with the appropriate arguments (see the user guides on the NAIF Toolkit Utilities page).
    - Go to the `notebooks` subdirectory and start a `jupyter notebook`
    - Open the `KernelSlice.ipynb` notebook.
    - You will likely have to make minor changes to the Kernel Slicer's code, reflecting any unique functions in your driver, especially:
